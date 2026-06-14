@@ -15,7 +15,7 @@
 <nav class="nav">
   <div class="nav-inner">
     <a class="nav-logo" href="index.html"><span class="logo-hex">⬡</span> HolyAxiom</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="mission.html">Mission</a></li>
       <li><a href="language.html">Stele</a></li>
       <li><a href="hardware.html">Hardware</a></li>
@@ -227,5 +227,19 @@
   </div>
 </footer>
 
+<script>
+document.getElementById('nav-menu-btn').addEventListener('click', () => {
+  const links = document.getElementById('nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '64px';
+  links.style.left = '0'; links.style.right = '0';
+  links.style.background = 'rgba(8,12,16,0.97)';
+  links.style.padding = '20px 32px 28px';
+  links.style.borderBottom = '1px solid var(--border)';
+  links.style.gap = '20px';
+});
+</script>
 </body>
 </html>

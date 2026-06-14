@@ -14,12 +14,13 @@
 <nav class="nav">
   <div class="nav-inner">
     <a class="nav-logo" href="index.html"><span class="logo-hex">⬡</span> HolyAxiom</a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="mission.html" class="active">Mission</a></li>
       <li><a href="language.html">Stele</a></li>
       <li><a href="hardware.html">Hardware</a></li>
       <li><a href="fund.html" class="nav-fund">Fund Us →</a></li>
     </ul>
+    <button class="nav-menu-btn" id="nav-menu-btn">☰</button>
   </div>
 </nav>
 
@@ -28,25 +29,27 @@
 <!-- ══ MISSION HERO ══════════════════════════════════════════════════════════ -->
 <section class="mission-hero">
   <div class="mission-hero-inner">
-    <div class="eyebrow">Our Mission</div>
-    <h1>
-      We are building<br>
-      the infrastructure<br>
-      <em>for truth.</em>
-    </h1>
-    <p class="mission-lead">
-      In a world drowning in synthetic media, deepfakes, and manipulated evidence —
-      HolyAxiom gives reality a cryptographic backbone.
-      Every moment that matters can now be sealed, signed, and proven — forever.
-    </p>
-  </div>
-  <div class="mission-axiom-box">
-    <div class="axiom-label">The HolyAxiom</div>
-    <blockquote>
-      "If it happened,<br>there is proof.<br>
-      If there is no proof,<br>
-      <em>it didn't happen.</em>"
-    </blockquote>
+    <div class="mission-hero-left">
+      <span class="eyebrow">Our Mission</span>
+      <h1>
+        We are building<br>
+        the infrastructure<br>
+        <em>for truth.</em>
+      </h1>
+      <p class="mission-lead">
+        In a world drowning in synthetic media, deepfakes, and manipulated evidence —
+        HolyAxiom gives reality a cryptographic backbone.
+        Every moment that matters can now be sealed, signed, and proven — forever.
+      </p>
+    </div>
+    <div class="mission-axiom-box">
+      <div class="axiom-label">The HolyAxiom</div>
+      <blockquote>
+        "If it happened,<br>there is proof.<br>
+        If there is no proof,<br>
+        <em>it didn't happen.</em>"
+      </blockquote>
+    </div>
   </div>
 </section>
 
@@ -213,8 +216,10 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <span class="footer-logo">⬡ HolyAxiom</span>
-    <div class="footer-axiom">"If it happened — there is proof."</div>
+    <div class="footer-brand">
+      <span class="footer-logo">⬡ HolyAxiom</span>
+      <span class="footer-tagline">"If it happened — there is proof."</span>
+    </div>
     <nav class="footer-nav">
       <a href="mission.html">Mission</a>
       <a href="language.html">Stele</a>
@@ -222,8 +227,26 @@
       <a href="fund.html">Fund Us</a>
       <a href="app.html">ProofLens App</a>
     </nav>
-    <span class="footer-copy">© 2024 HolyAxiom · Built on Base</span>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2024 HolyAxiom · Built on Base · Apache 2.0</span>
+      <a class="footer-email" href="mailto:fund@holyaxiom.io">fund@holyaxiom.io</a>
+    </div>
   </div>
 </footer>
+
+<script>
+document.getElementById('nav-menu-btn').addEventListener('click', () => {
+  const links = document.getElementById('nav-links');
+  links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'absolute';
+  links.style.top = '64px';
+  links.style.left = '0'; links.style.right = '0';
+  links.style.background = 'rgba(8,12,16,0.97)';
+  links.style.padding = '20px 32px 28px';
+  links.style.borderBottom = '1px solid var(--border)';
+  links.style.gap = '20px';
+});
+</script>
 </body>
 </html>

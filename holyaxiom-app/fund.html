@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fund HolyAxiom — Back the Infrastructure for Truth</title>
+  <meta name="description" content="Back HolyAxiom — the world's first cryptographic proof of physical reality. Hardware-backed. Blockchain-anchored. Forever.">
+  <link rel="stylesheet" href="css/public.css">
+  <link rel="stylesheet" href="css/fund.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index-public.html"><span class="logo-hex">⬡</span> HolyAxiom</a>
+    <ul class="nav-links">
+      <li><a href="mission.html">Mission</a></li>
+      <li><a href="language.html">Stele</a></li>
+      <li><a href="hardware.html">Hardware</a></li>
+      <li><a href="fund.html" class="active nav-fund">Fund Us →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══ FUND HERO ════════════════════════════════════════════════════════════ -->
+<section class="fund-hero">
+  <div class="fund-hero-inner">
+    <div class="eyebrow">Community Round</div>
+    <h1>Back the infrastructure<br>for <em>truth.</em></h1>
+    <p class="fund-sub">
+      HolyAxiom is building the cryptographic standard for authentic media.
+      We're opening a community funding round — ETH, USDC, or card.
+      No VCs. No gatekeepers. The community owns this.
+    </p>
+
+    <!-- Progress bar -->
+    <div class="fund-progress-wrap">
+      <div class="fund-numbers">
+        <div class="fund-raised">
+          <span class="fund-amount" id="raised-amount">$0</span>
+          <span class="fund-label">raised</span>
+        </div>
+        <div class="fund-goal">
+          <span class="fund-amount">$250,000</span>
+          <span class="fund-label">goal</span>
+        </div>
+        <div class="fund-backers">
+          <span class="fund-amount" id="backer-count">0</span>
+          <span class="fund-label">backers</span>
+        </div>
+        <div class="fund-days">
+          <span class="fund-amount" id="days-left">60</span>
+          <span class="fund-label">days left</span>
+        </div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="fund-hero-cta">
+      <a href="#tiers" class="btn btn--primary btn--large">Back This Project →</a>
+      <a href="mission.html" class="btn btn--ghost btn--large">Read Our Mission</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY FUND US ══════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">Why Back HolyAxiom</div>
+    <h2>What your funding builds.</h2>
+    <div class="roadmap-grid">
+      <div class="roadmap-phase">
+        <div class="phase-tag funded">Phase 1 — Built</div>
+        <h3>The Foundation</h3>
+        <ul class="phase-list">
+          <li>✅ ha-chip software trust boundary</li>
+          <li>✅ Stele DSL (lex → parse → typecheck → compile → Solidity)</li>
+          <li>✅ ProofLens recording app (L0)</li>
+          <li>✅ 4-level hardware taxonomy (L0–L3)</li>
+          <li>✅ Base L2 smart contracts</li>
+          <li>✅ Merkle moment chain (30 moments/segment)</li>
+        </ul>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-tag raising">Phase 2 — Raising Now</div>
+        <h3>L1 Hardware ($135K)</h3>
+        <ul class="phase-list">
+          <li>⚙️ ATECC608B chip integration (physical L1 key)</li>
+          <li>⚙️ u-blox NEO-M9N GPS module driver</li>
+          <li>⚙️ ICM-42688-P IMU driver</li>
+          <li>⚙️ ProofLens mobile app (iOS + Android)</li>
+          <li>⚙️ Base Sepolia → Base Mainnet deploy</li>
+          <li>⚙️ First 1,000 device keys registered on-chain</li>
+        </ul>
+      </div>
+      <div class="roadmap-phase">
+        <div class="phase-tag future">Phase 3 — Stretch Goal</div>
+        <h3>L2 Atomic ($250K)</h3>
+        <ul class="phase-list">
+          <li>🔭 CSAC atomic clock integration</li>
+          <li>🔭 OPTIGA TPM HSM support</li>
+          <li>🔭 RTK GPS (sub-5cm location proof)</li>
+          <li>🔭 Enterprise SDK (courts, media orgs)</li>
+          <li>🔭 Patent filings</li>
+          <li>🔭 First institutional partnerships</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TIERS ════════════════════════════════════════════════════════════════ -->
+<section class="section section--dark" id="tiers">
+  <div class="section-inner">
+    <div class="section-label">Backing Tiers</div>
+    <h2>Choose your stake in truth.</h2>
+    <p class="section-intro">Every backer gets a permanent on-chain record of their contribution. Higher tiers get hardware, early access, and equity-equivalent token allocation.</p>
+
+    <div class="tiers-grid">
+
+      <!-- TIER 1 -->
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-name">SIGNAL</div>
+          <div class="tier-price">$25</div>
+          <div class="tier-tagline">You believe in this</div>
+        </div>
+        <ul class="tier-perks">
+          <li>🔗 On-chain backer badge (Base NFT)</li>
+          <li>📧 Backer newsletter</li>
+          <li>🚀 Early access to ProofLens app</li>
+          <li>📜 Your name in the genesis block</li>
+        </ul>
+        <a href="#contribute" class="tier-btn" data-amount="25">Back for $25</a>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="tier-card tier-card--popular">
+        <div class="tier-popular-badge">MOST POPULAR</div>
+        <div class="tier-header">
+          <div class="tier-name">WITNESS</div>
+          <div class="tier-price">$100</div>
+          <div class="tier-tagline">You're part of the record</div>
+        </div>
+        <ul class="tier-perks">
+          <li>🔗 Everything in SIGNAL</li>
+          <li>⬡ 100 HAXI governance tokens*</li>
+          <li>🃏 Exclusive Witness NFT (1 of 1,000)</li>
+          <li>🔑 Priority access to L1 hardware SDK</li>
+          <li>💬 Private Discord channel</li>
+        </ul>
+        <a href="#contribute" class="tier-btn tier-btn--primary" data-amount="100">Back for $100</a>
+      </div>
+
+      <!-- TIER 3 -->
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-name">GUARDIAN</div>
+          <div class="tier-price">$500</div>
+          <div class="tier-tagline">You're protecting truth</div>
+        </div>
+        <ul class="tier-perks">
+          <li>🔗 Everything in WITNESS</li>
+          <li>⬡ 600 HAXI tokens*</li>
+          <li>📦 Phase 1 L1 hardware kit (ATECC608B + Pi 5)</li>
+          <li>🎙 Monthly founder call</li>
+          <li>📋 Quarterly roadmap briefing</li>
+        </ul>
+        <a href="#contribute" class="tier-btn" data-amount="500">Back for $500</a>
+      </div>
+
+      <!-- TIER 4 -->
+      <div class="tier-card">
+        <div class="tier-header">
+          <div class="tier-name">SOVEREIGN</div>
+          <div class="tier-price">$2,500</div>
+          <div class="tier-tagline">You're shaping the standard</div>
+        </div>
+        <ul class="tier-perks">
+          <li>🔗 Everything in GUARDIAN</li>
+          <li>⬡ 3,500 HAXI tokens*</li>
+          <li>📦 Full L1 hardware stack (all 4 components)</li>
+          <li>🏛 Name in the ProofRegistry genesis transaction</li>
+          <li>🔐 Custom device key registered on-chain</li>
+          <li>📞 Direct line to founders</li>
+        </ul>
+        <a href="#contribute" class="tier-btn" data-amount="2500">Back for $2,500</a>
+      </div>
+
+      <!-- TIER 5 -->
+      <div class="tier-card tier-card--dark">
+        <div class="tier-header">
+          <div class="tier-name">AXIOM</div>
+          <div class="tier-price">$10,000</div>
+          <div class="tier-tagline">You are the infrastructure</div>
+        </div>
+        <ul class="tier-perks">
+          <li>🔗 Everything in SOVEREIGN</li>
+          <li>⬡ 20,000 HAXI tokens*</li>
+          <li>🏛 Named hardware node in ProofRegistry</li>
+          <li>⚖️ Governance seat (1 of 10 Axiom Council)</li>
+          <li>📜 Co-inventor credit on patent filings</li>
+          <li>🤝 Equity conversation at Series A</li>
+        </ul>
+        <a href="#contribute" class="tier-btn tier-btn--gold" data-amount="10000">Back for $10,000</a>
+      </div>
+
+    </div>
+
+    <p class="token-disclaimer">*HAXI tokens are governance tokens allocating voting rights over protocol parameters. They are not securities. Allocations vest over 24 months with 6-month cliff. Subject to final tokenomics.</p>
+  </div>
+</section>
+
+<!-- ══ CONTRIBUTE FORM ══════════════════════════════════════════════════════ -->
+<section class="section" id="contribute">
+  <div class="section-inner">
+    <div class="section-label">Contribute</div>
+    <h2>Back HolyAxiom.</h2>
+
+    <div class="contribute-wrap">
+
+      <!-- Left: methods -->
+      <div class="contribute-methods">
+        <h3>Choose payment method</h3>
+
+        <div class="method-tabs">
+          <button class="method-tab active" data-method="eth">ETH / USDC</button>
+          <button class="method-tab" data-method="card">Card</button>
+          <button class="method-tab" data-method="btc">BTC</button>
+        </div>
+
+        <!-- ETH -->
+        <div class="method-panel active" id="method-eth">
+          <p class="method-desc">Send ETH or USDC on Base to the address below. Include your email in the transaction memo or fill the form to get your backer NFT.</p>
+          <div class="wallet-box">
+            <div class="wallet-label">HolyAxiom Treasury (Base)</div>
+            <div class="wallet-address" id="eth-address">[ CONNECT WALLET TO REVEAL ]</div>
+            <button class="copy-btn" onclick="copyAddress('eth')">Copy Address</button>
+          </div>
+          <div class="wallet-qr" id="eth-qr">
+            <!-- QR placeholder -->
+            <div class="qr-placeholder">[ QR CODE ]</div>
+          </div>
+          <button class="btn btn--primary" id="connect-wallet-btn" onclick="connectWallet()">
+            Connect Wallet
+          </button>
+        </div>
+
+        <!-- Card -->
+        <div class="method-panel" id="method-card">
+          <p class="method-desc">Coming soon — card payments via Stripe. Join the waitlist below and you'll be notified when card payments open.</p>
+          <div class="waitlist-form">
+            <input type="email" id="card-email" placeholder="your@email.com" class="input-field">
+            <button class="btn btn--primary" onclick="joinWaitlist()">Notify Me</button>
+          </div>
+        </div>
+
+        <!-- BTC -->
+        <div class="method-panel" id="method-btc">
+          <p class="method-desc">Send BTC to the address below. Email <strong>fund@holyaxiom.io</strong> with your transaction ID to claim your backer tier.</p>
+          <div class="wallet-box">
+            <div class="wallet-label">HolyAxiom BTC Address</div>
+            <div class="wallet-address">bc1q [ TO BE CONFIGURED ]</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: backer registration -->
+      <div class="contribute-register">
+        <h3>Register your backing</h3>
+        <p class="register-desc">Fill this form to get your backer NFT, HAXI allocation, and hardware if applicable.</p>
+
+        <form class="register-form" id="register-form" onsubmit="submitBacking(event)">
+          <div class="form-group">
+            <label>Name / Pseudonym</label>
+            <input type="text" id="backer-name" placeholder="Satoshi Nakamoto" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="backer-email" placeholder="you@example.com" class="input-field" required>
+          </div>
+          <div class="form-group">
+            <label>Tier</label>
+            <select id="backer-tier" class="input-field">
+              <option value="signal">SIGNAL — $25</option>
+              <option value="witness" selected>WITNESS — $100</option>
+              <option value="guardian">GUARDIAN — $500</option>
+              <option value="sovereign">SOVEREIGN — $2,500</option>
+              <option value="axiom">AXIOM — $10,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Wallet Address (for NFT delivery)</label>
+            <input type="text" id="backer-wallet" placeholder="0x... or ENS" class="input-field">
+          </div>
+          <div class="form-group">
+            <label>Transaction Hash (after payment)</label>
+            <input type="text" id="backer-tx" placeholder="0x..." class="input-field">
+          </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="agree-terms" required>
+            <label for="agree-terms">I understand HAXI tokens are governance tokens, not securities.</label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Submit Backing →</button>
+        </form>
+
+        <div id="form-success" class="form-success" style="display:none">
+          <div class="success-icon">✓</div>
+          <h3>Backing registered.</h3>
+          <p>We'll reach out within 24 hours with your NFT and onboarding.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST SIGNALS ══════════════════════════════════════════════════════════ -->
+<section class="section section--dark">
+  <div class="section-inner trust-section">
+    <div class="trust-item">
+      <div class="trust-num">100%</div>
+      <div class="trust-label">Open source — Apache 2.0</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">Base L2</div>
+      <div class="trust-label">All transactions public</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">$0</div>
+      <div class="trust-label">VC money taken</div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-num">∞</div>
+      <div class="trust-label">Proof lives forever</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-label">FAQ</div>
+    <h2>Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Is this a security offering?</summary>
+        <p>No. HAXI tokens are governance tokens that give holders voting rights over protocol parameters. They are not shares, equity, or investment contracts. However, AXIOM tier backers will have an equity conversation at Series A if they choose.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What if you don't hit the goal?</summary>
+        <p>We are building regardless — Phase 1 (L0 software) is already complete. The funding goal accelerates L1 hardware integration. If we don't hit $250K, all contributions are used proportionally toward Phase 2 milestones, and all backer perks are still honored.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I contribute anonymously?</summary>
+        <p>Yes — send ETH directly to the treasury address. You'll still get the on-chain backer NFT automatically if you contribute from a wallet. You won't receive physical rewards (hardware) without a shipping address.</p>
+      </details>
+      <details class="faq-item">
+        <summary>When does hardware ship?</summary>
+        <p>GUARDIAN and above receive L1 hardware kits. We project Q3 2025 delivery, after we complete the ATECC608B driver and integration testing. You'll get regular updates.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is HolyAxiom open source?</summary>
+        <p>Yes. The entire stack — ha-chip, Stele DSL, holyaxiom-core, smart contracts — is Apache 2.0 licensed. The protocol is open; we build the tooling and hardware on top of it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What chain are the NFTs on?</summary>
+        <p>Base L2 — fast, cheap, and Coinbase-backed. Gas for a backer NFT mint is under $0.01.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">⬡ HolyAxiom</span>
+    <div class="footer-axiom">"If it happened — there is proof."</div>
+    <nav class="footer-nav">
+      <a href="mission.html">Mission</a>
+      <a href="language.html">Stele</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="fund.html">Fund Us</a>
+    </nav>
+    <span class="footer-copy">© 2024 HolyAxiom · Built on Base · fund@holyaxiom.io</span>
+  </div>
+</footer>
+
+<script>
+// ── Method tabs
+document.querySelectorAll('.method-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.method-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('method-' + tab.dataset.method)?.classList.add('active');
+  });
+});
+
+// ── Tier buttons pre-fill form
+document.querySelectorAll('.tier-btn[data-amount]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const amount = btn.dataset.amount;
+    const tierMap = {'25':'signal','100':'witness','500':'guardian','2500':'sovereign','10000':'axiom'};
+    const sel = document.getElementById('backer-tier');
+    if(sel && tierMap[amount]) sel.value = tierMap[amount];
+    document.getElementById('contribute')?.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// ── Wallet connect (placeholder — replace with wagmi/ethers)
+async function connectWallet() {
+  if(typeof window.ethereum === 'undefined') {
+    alert('No wallet detected. Install MetaMask or use a Web3 browser.');
+    return;
+  }
+  try {
+    const accounts = await window.ethereum.request({method:'eth_requestAccounts'});
+    document.getElementById('backer-wallet').value = accounts[0];
+    document.getElementById('eth-address').textContent = '0x0A4cCA48093054108B9B5ba7D95BAdEc65329053';
+    document.getElementById('connect-wallet-btn').textContent = '✓ Connected: ' + accounts[0].slice(0,8) + '...';
+  } catch(e) {
+    console.error(e);
+  }
+}
+
+function copyAddress(type) {
+  const addr = document.getElementById('eth-address').textContent;
+  navigator.clipboard.writeText(addr);
+  alert('Address copied!');
+}
+
+function joinWaitlist() {
+  const email = document.getElementById('card-email').value;
+  if(!email) return;
+  // TODO: POST to backend
+  alert('Added to waitlist! We\'ll notify you at ' + email);
+}
+
+// ── Form submit (sends to backend — configure endpoint)
+async function submitBacking(e) {
+  e.preventDefault();
+  const data = {
+    name:   document.getElementById('backer-name').value,
+    email:  document.getElementById('backer-email').value,
+    tier:   document.getElementById('backer-tier').value,
+    wallet: document.getElementById('backer-wallet').value,
+    tx:     document.getElementById('backer-tx').value,
+    ts:     Date.now(),
+  };
+  // TODO: POST to /api/backers or Airtable webhook
+  console.log('Backing submitted:', data);
+  document.getElementById('register-form').style.display = 'none';
+  document.getElementById('form-success').style.display = 'flex';
+}
+
+// ── Animate raised amount (demo — replace with live data)
+function animateRaised() {
+  // TODO: fetch from smart contract or backend
+  const demo = 0;
+  document.getElementById('raised-amount').textContent = '$' + demo.toLocaleString();
+  document.getElementById('backer-count').textContent = '0';
+  document.getElementById('progress-bar').style.width = (demo/250000*100) + '%';
+  // days left
+  const launch = new Date('2024-06-01');
+  const end    = new Date(launch.getTime() + 60*24*60*60*1000);
+  const days   = Math.max(0, Math.ceil((end - Date.now())/86400000));
+  document.getElementById('days-left').textContent = days;
+}
+animateRaised();
+</script>
+
+</body>
+</html>

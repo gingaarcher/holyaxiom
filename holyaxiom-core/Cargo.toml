@@ -1,0 +1,38 @@
+[package]
+name = "holyaxiom-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["HolyAxiom"]
+description = "Core HolyAxiom Moment verification and hash chain validation"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["std"]
+std = []
+wasm = ["wasm-bindgen", "getrandom/js"]
+
+[dependencies]
+# Cryptography — audited crates only
+sha2       = "0.10"
+p256       = { version = "0.13", features = ["ecdsa"] }
+signature  = "2.2"
+
+# Serialization
+serde      = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Encoding
+hex        = { version = "0.4", features = ["serde"] }
+
+# Error handling
+thiserror  = "1.0"
+
+# Optional WASM bindings
+wasm-bindgen = { version = "0.2", optional = true }
+getrandom    = { version = "0.2", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HolyAxiom — Cryptographic Proof of Physical Reality</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid #1e3a5f;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00d9ff;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            margin-left: 2rem;
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s, text-shadow 0.3s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: #00d9ff;
+            text-shadow: 0 0 5px rgba(0, 217, 255, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hero {
+            padding: 6rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0, 217, 255, 0.05) 0%, transparent 100%);
+            border-bottom: 2px solid #1e3a5f;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #00d9ff;
+            text-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #ffd700;
+            margin-bottom: 2rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #c0c0c0;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+            color: #0a0e27;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.4);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .how-it-works {
+            padding: 5rem 1.5rem;
+            background: rgba(10, 14, 39, 0.5);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #00d9ff;
+            text-align: center;
+            margin-bottom: 4rem;
+            text-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.3) 0%, rgba(20, 30, 60, 0.2) 100%);
+            border: 1px solid #1e3a5f;
+            border-radius: 4px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00d9ff 0%, #ffd700 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .step:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step:hover {
+            border-color: #00d9ff;
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.5) 0%, rgba(20, 30, 60, 0.3) 100%);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+            color: #0a0e27;
+            border-radius: 50%;
+            line-height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
+        }
+
+        .step h3 {
+            font-size: 1.4rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .step p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .trust-level {
+            padding: 5rem 1.5rem;
+            background: linear-gradient(180deg, rgba(0, 217, 255, 0.03) 0%, transparent 100%);
+        }
+
+        .trust-diagram {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: rgba(30, 58, 95, 0.2);
+            border: 1px solid #1e3a5f;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .trust-level-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .trust-label {
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 1.1rem;
+        }
+
+        .trust-bar {
+            height: 40px;
+            background: rgba(20, 30, 60, 0.8);
+            border: 1px solid #1e3a5f;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d9ff 0%, #ffd700 100%);
+            display: flex;
+            align-items: center;
+            padding-left: 1rem;
+            color: #0a0e27;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: width 0.5s ease;
+        }
+
+        .trust-level-90 { width: 90%; }
+        .trust-level-70 { width: 70%; }
+        .trust-level-50 { width: 50%; }
+        .trust-level-20 { width: 20%; }
+
+        .trust-description {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.95rem;
+            color: #a0a0a0;
+            line-height: 1.8;
+        }
+
+        .features {
+            padding: 5rem 1.5rem;
+            background: rgba(10, 14, 39, 0.8);
+            border-top: 2px solid #1e3a5f;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature {
+            padding: 2rem;
+            text-align: center;
+            background: rgba(30, 58, 95, 0.15);
+            border-radius: 4px;
+            border: 1px solid #1e3a5f;
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            border-color: #00d9ff;
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+            background: rgba(30, 58, 95, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #00d9ff;
+        }
+
+        .feature h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .feature p {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 3rem 1.5rem;
+            border-top: 1px solid #1e3a5f;
+            background: rgba(10, 14, 39, 0.95);
+            text-align: center;
+            color: #707070;
+        }
+
+        footer p {
+            margin-bottom: 1rem;
+        }
+
+        footer a {
+            color: #00d9ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav a {
+                margin-left: 1rem;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-level-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+        }
+
+        .glow-text {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(0, 217, 255, 0.8), 0 0 30px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        .code-block {
+            background: rgba(20, 30, 60, 0.8);
+            border: 1px solid #1e3a5f;
+            padding: 1.5rem;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+            color: #00d9ff;
+        }
+
+        .code-block code {
+            color: #00d9ff;
+        }
+
+        .highlight {
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">⬢ HOLYAXIOM</div>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/app">App</a>
+                <a href="/verify">Verify</a>
+                <a href="/language">Language</a>
+                <a href="/hardware">Hardware</a>
+                <a href="/docs">Docs</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="glow-text">CRYPTOGRAPHIC PROOF OF PHYSICAL REALITY</h1>
+            <p class="hero-subtitle">The world's first sovereign attestation system for real-world events</p>
+            <p class="hero-description">
+                HolyAxiom uses advanced cryptography, distributed ledger technology, and quantum-resistant algorithms to create immutable proofs of physical reality. Record events. Prove they happened. Build trust without intermediaries.
+            </p>
+            <button class="cta-button" onclick="window.location.href='/app'">Launch Recording App</button>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">HOW IT WORKS</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>RECORD REALITY</h3>
+                    <p>Use your HolyAxiom-enabled device to capture cryptographic timestamps and sensor data from real-world events. Multi-modal proof anchors the moment in space and time.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>SIGN & SEAL</h3>
+                    <p>Your device cryptographically signs the event data with your sovereign key. Hardware security modules protect your identity. The proof is sealed and indexed across distributed networks.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>VERIFY & TRUST</h3>
+                    <p>Anyone can verify

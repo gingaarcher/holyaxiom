@@ -1,0 +1,84 @@
+[2026-05-30T01:03:33.502Z] 
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T01:03:33.503Z] Design Agent — formatting vault outputs for 2026-05-30
+[2026-05-30T01:03:33.503Z] ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/hardware-security/2026-05-30.md — skipping
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/crypto/2026-05-30.md — skipping
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/patent/2026-05-30.md — skipping
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/language-theory/2026-05-30.md — skipping
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/quantum/2026-05-30.md — skipping
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/optical/2026-05-30.md — skipping
+[2026-05-30T01:03:33.503Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/market/2026-05-30.md — skipping
+[2026-05-30T01:03:33.504Z]   → Designing 🕸️ Distributed Systems...
+[2026-05-30T01:03:33.515Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/engineering/2026-05-30.md — skipping
+[2026-05-30T01:03:33.516Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/code/2026-05-30.md — skipping
+[2026-05-30T01:03:33.516Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/patterns/2026-05-30.md — skipping
+[2026-05-30T01:03:33.516Z]   → Designing 📋 Daily Brief...
+[2026-05-30T01:21:06.924Z]   ✗ Design failed for Distributed Systems: read ECONNRESET
+[2026-05-30T01:21:06.926Z]   ✗ Design failed for Daily Brief: Timeout
+[2026-05-30T01:21:06.927Z] 
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T01:21:06.927Z] Design complete: 0 formatted, 12 skipped/failed
+[2026-05-30T01:21:06.927Z] 
+Formatted notes → /ObsidianBrain/05-Memory/designed/
+[2026-05-30T01:21:06.927Z] Daily index    → /ObsidianBrain/00-Inbox/📅 HolyAxiom — 2026-05-30.md
+[2026-05-30T01:21:06.927Z] ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+
+[2026-05-30T15:10:15.688Z] 
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T15:10:15.689Z] Design Agent — formatting vault outputs for 2026-05-30
+[2026-05-30T15:10:15.689Z] ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T15:10:15.689Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/hardware-security/2026-05-30.md — skipping
+[2026-05-30T15:10:15.689Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/crypto/2026-05-30.md — skipping
+[2026-05-30T15:10:15.690Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/patent/2026-05-30.md — skipping
+[2026-05-30T15:10:15.690Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/language-theory/2026-05-30.md — skipping
+[2026-05-30T15:10:15.690Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/quantum/2026-05-30.md — skipping
+[2026-05-30T15:10:15.690Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/optical/2026-05-30.md — skipping
+[2026-05-30T15:10:15.690Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/market/2026-05-30.md — skipping
+[2026-05-30T15:10:15.690Z]   → Designing 🕸️ Distributed Systems...
+[2026-05-30T15:10:15.701Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/engineering/2026-05-30.md — skipping
+[2026-05-30T15:10:15.702Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/code/2026-05-30.md — skipping
+[2026-05-30T15:10:15.702Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/patterns/2026-05-30.md — skipping
+[2026-05-30T15:10:15.702Z]   → Designing 📋 Daily Brief...
+[2026-05-30T15:27:47.802Z]   ✗ Design failed for Distributed Systems: read ECONNRESET
+[2026-05-30T15:27:47.804Z]   ✗ Design failed for Daily Brief: Timeout
+[2026-05-30T15:27:47.805Z] 
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T15:27:47.805Z] Design complete: 0 formatted, 12 skipped/failed
+[2026-05-30T15:27:47.805Z] 
+Formatted notes → /ObsidianBrain/05-Memory/designed/
+[2026-05-30T15:27:47.805Z] Daily index    → /ObsidianBrain/00-Inbox/📅 HolyAxiom — 2026-05-30.md
+[2026-05-30T15:27:47.805Z] ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+
+[2026-05-30T21:54:51.825Z] 
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T21:54:51.826Z] Design Agent — formatting vault outputs for 2026-05-30
+[2026-05-30T21:54:51.826Z] ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T21:54:51.826Z]   → Designing 🔩 Hardware Security...
+[2026-05-30T21:54:51.840Z]   → Designing 🔐 Cryptography...
+[2026-05-30T21:54:51.840Z]   → Designing 📜 Patent Research...
+[2026-05-30T21:54:51.841Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/language-theory/2026-05-30.md — skipping
+[2026-05-30T21:54:51.841Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/quantum/2026-05-30.md — skipping
+[2026-05-30T21:54:51.841Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/optical/2026-05-30.md — skipping
+[2026-05-30T21:54:51.841Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/research/market/2026-05-30.md — skipping
+[2026-05-30T21:54:51.841Z]   → Designing 🕸️ Distributed Systems...
+[2026-05-30T21:54:51.841Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/engineering/2026-05-30.md — skipping
+[2026-05-30T21:54:51.841Z]   ⚠ No file at /Users/jc/Documents/ObsidianBrain/05-Memory/agent-outputs/code/2026-05-30.md — skipping
+[2026-05-30T21:54:51.842Z]   → Designing 🧠 Pattern Synthesis...
+[2026-05-30T21:54:51.842Z]   → Designing 📋 Daily Brief...
+[2026-05-30T21:55:09.479Z]   ✓ 🧠 Pattern Synthesis done in 17.6s → 🧠 Pattern Synthesis — 2026-05-30.md
+[2026-05-30T21:55:11.393Z]   ✓ 🕸️ Distributed Systems done in 19.5s → 🕸️ Distributed Systems — 2026-05-30.md
+[2026-05-30T21:55:12.361Z]   ✓ 📋 Daily Brief done in 20.5s → 📋 Daily Brief — 2026-05-30.md
+[2026-05-30T21:55:12.510Z]   ✓ 📜 Patent Research done in 20.7s → 📜 Patent Research — 2026-05-30.md
+[2026-05-30T21:55:38.569Z]   ✓ 🔩 Hardware Security done in 46.7s → 🔩 Hardware Security — 2026-05-30.md
+[2026-05-30T21:56:52.201Z]   ✗ Design failed for Cryptography: Timeout
+[2026-05-30T21:56:52.203Z] 
+▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+[2026-05-30T21:56:52.203Z] Design complete: 5 formatted, 7 skipped/failed
+[2026-05-30T21:56:52.204Z]   → Building daily index for 2026-05-30...
+[2026-05-30T21:56:52.205Z]   ✓ Daily index saved → 00-Inbox/📅 HolyAxiom — 2026-05-30.md
+[2026-05-30T21:56:52.206Z] 
+Formatted notes → /ObsidianBrain/05-Memory/designed/
+[2026-05-30T21:56:52.206Z] Daily index    → /ObsidianBrain/00-Inbox/📅 HolyAxiom — 2026-05-30.md
+[2026-05-30T21:56:52.206Z] ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+

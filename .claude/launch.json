@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "holyaxiom-public",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "holyaxiom-app", "-p", "4100", "--no-clipboard"],
+      "port": 4100
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofLens — Vault</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #000; --dark: #0a0a0a; --card: #111;
+      --border: #1f1f1f; --green: #00ff88; --muted: #555;
+      --text: #e8e8e8; --red: #ff4444; --mono: 'JetBrains Mono', monospace;
+    }
+    body { background: var(--black); color: var(--text); font-family: var(--mono); min-height: 100vh; }
+
+    nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.95); position:sticky; top:0; z-index:100; }
+    .logo { font-size:18px; font-weight:700; letter-spacing:0.1em; color:var(--green); }
+    .logo span { color:var(--text); }
+    nav a { color:var(--muted); text-decoration:none; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+    nav a:hover { color:var(--green); }
+    .nav-links { display:flex; gap:28px; align-items:center; }
+
+    .main { max-width:900px; margin:0 auto; padding:40px 32px; }
+
+    /* ── RECORD PANEL ── */
+    .record-panel {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 32px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .record-btn {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: var(--green); border: none; cursor: pointer;
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      color: var(--black); letter-spacing: 0.1em;
+      transition: all 0.2s; margin: 0 auto 24px; display: block;
+    }
+
+    .record-btn:hover  { transform: scale(1.05); }
+    .record-btn.active { background: var(--red); animation: pulse 1.5s infinite; }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(255,68,68,0.4); }
+      50%      { box-shadow: 0 0 0 20px rgba(255,68,68,0); }
+    }
+
+    .record-status { font-size:12px; color:var(--muted); letter-spacing:0.1em; margin-bottom:16px; }
+    .record-status.active { color:var(--red); }
+
+    .timer { font-size:32px; font-weight:700; letter-spacing:0.05em; margin-bottom:8px; }
+
+    .chain-display {
+      margin-top: 20px; padding: 16px;
+      border: 1px solid var(--border);
+      font-size: 10px; color: var(--green);
+      text-align: left; max-height: 100px;
+      overflow-y: auto; display: none;
+    }
+
+    .chain-display.visible { display: block; }
+
+    /* ── VIDEO PREVIEW ── */
+    #preview {
+      width: 100%; max-width: 480px;
+      border: 1px solid var(--border);
+      margin: 16px auto; display: none;
+    }
+
+    /* ── VAULT LIST ── */
+    .vault-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .vault-header h2 { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+
+    .vault-item {
+      border: 1px solid var(--border); background: var(--card);
+      padding: 16px 20px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .vault-item:hover { border-color: var(--green); }
+
+    .vault-item-info { flex: 1; }
+    .vault-item-hash { font-size:11px; color:var(--green); margin-bottom:4px; }
+    .vault-item-meta { font-size:10px; color:var(--muted); }
+
+    .vault-item-actions { display:flex; gap:8px; }
+    .btn {
+      padding: 6px 14px; border: 1px solid;
+      background: transparent; cursor: pointer;
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .btn-green { border-color:var(--green); color:var(--green); }
+    .btn-green:hover { background:var(--green); color:var(--black); }
+    .btn-muted { border-color:var(--muted); color:var(--muted); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PROOF<span>LENS</span></div>
+  <div class="nav-links">
+    <a href="/index.html">Feed</a>
+    <a href="/vault.html">Vault</a>
+    <a href="/blockchain.html">Verify</a>
+    <a href="/profile.html">Profile</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- Record Panel -->
+  <div class="record-panel">
+    <div class="timer" id="timer">00:00</div>
+    <div class="record-status" id="recordStatus">Ready to capture</div>
+    <button class="record-btn" id="recordBtn" onclick="toggleRecord()">START</button>
+    <video id="preview" autoplay muted playsinline></video>
+    <div class="chain-display" id="chainDisplay"></div>
+  </div>
+
+  <!-- Vault -->
+  <div class="vault-header">
+    <h2>Your Vault</h2>
+    <div style="font-size:11px;color:var(--green)" id="vaultCount">— recordings</div>
+  </div>
+  <div id="vaultList"></div>
+
+</div>
+
+<script src="../backend/auth.js"></script>
+<script src="../backend/capture.js"></script>
+<script>
+  ProofLensAuth.requireLogin();
+
+  let capture  = null;
+  let timerInt = null;
+  let elapsed  = 0;
+  let recording = false;
+
+  function pad(n) { return String(n).padStart(2,'0'); }
+  function formatTime(ms) {
+    const s = Math.floor(ms/1000);
+    return pad(Math.floor(s/60)) + ':' + pad(s%60);
+  }
+
+  async function toggleRecord() {
+    if (!recording) {
+      // START
+      capture = new ProofLensCapture();
+      try {
+        await capture.startCapture();
+      } catch(e) {
+        alert('Camera access required: ' + e.message);
+        return;
+      }
+
+      // Show preview
+      const preview = document.getElementById('preview');
+      preview.srcObject = capture.stream;
+      preview.style.display = 'block';
+
+      // Start timer
+      elapsed = 0;
+      timerInt = setInterval(() => {
+        elapsed += 1000;
+        document.getElementById('timer').textContent = formatTime(elapsed);
+        // Update chain display
+        const chain = document.getElementById('chainDisplay');
+        chain.classList.add('visible');
+        const latest = capture.hashChain[capture.hashChain.length-1];
+        if (latest) chain.innerHTML += `[${String(latest.index).padStart(3,'0')}] ${latest.hash.slice(0,32)}...<br>`;
+        chain.scrollTop = chain.scrollHeight;
+      }, 1000);
+
+      document.getElementById('recordBtn').textContent  = 'STOP';
+      document.getElementById('recordBtn').classList.add('active');
+      document.getElementById('recordStatus').textContent = '⬤ Recording + signing...';
+      document.getElementById('recordStatus').classList.add('active');
+      recording = true;
+
+    } else {
+      // STOP
+      clearInterval(timerInt);
+      document.getElementById('recordBtn').textContent  = 'START';
+      document.getElementById('recordBtn').classList.remove('active');
+      document.getElementById('recordStatus').textContent = 'Sealing proof...';
+      document.getElementById('recordStatus').classList.remove('active');
+      document.getElementById('preview').style.display  = 'none';
+      recording = false;
+
+      const { blob, proof } = await capture.stopCapture();
+
+      // Save to vault
+      const vaultKey = 'prooflens_vault_' + proof.sessionId;
+      localStorage.setItem(vaultKey, JSON.stringify(proof));
+
+      // Update index
+      const index = JSON.parse(localStorage.getItem('prooflens_vault_index') || '[]');
+      index.unshift(proof.sessionId);
+      localStorage.setItem('prooflens_vault_index', JSON.stringify(index));
+
+      document.getElementById('recordStatus').textContent = '✓ Proof sealed — ' + proof.fullHash.slice(0,18) + '...';
+      loadVault();
+    }
+  }
+
+  function loadVault() {
+    const index   = JSON.parse(localStorage.getItem('prooflens_vault_index') || '[]');
+    const list    = document.getElementById('vaultList');
+    const count   = document.getElementById('vaultCount');
+
+    count.textContent = index.length + ' recording' + (index.length !== 1 ? 's' : '');
+
+    if (index.length === 0) {
+      list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);font-size:13px">No recordings yet. Hit START to capture.</div>';
+      return;
+    }
+
+    list.innerHTML = index.map(id => {
+      const proof = JSON.parse(localStorage.getItem('prooflens_vault_' + id) || '{}');
+      return `
+        <div class="vault-item">
+          <div class="vault-item-info">
+            <div class="vault-item-hash">${proof.fullHash?.slice(0,42) || '—'}...</div>
+            <div class="vault-item-meta">
+              ${new Date(proof.captureStart || 0).toLocaleString()} &nbsp;·&nbsp;
+              ${((proof.sizeBytes||0)/1024/1024).toFixed(2)} MB &nbsp;·&nbsp;
+              ${proof.chunkCount || 0} chunks
+            </div>
+          </div>
+          <div class="vault-item-actions">
+            <button class="btn btn-green" onclick="publishProof('${id}')">PUBLISH</button>
+            <button class="btn btn-muted" onclick="submitToChain('${id}')">CHAIN</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function publishProof(id) {
+    const proof  = JSON.parse(localStorage.getItem('prooflens_vault_' + id) || '{}');
+    const public_ = JSON.parse(localStorage.getItem('prooflens_public_proofs') || '[]');
+    if (!public_.find(p => p.sessionId === id)) {
+      public_.push(proof);
+      localStorage.setItem('prooflens_public_proofs', JSON.stringify(public_));
+    }
+    alert('Published to feed.');
+  }
+
+  async function submitToChain(id) {
+    alert('Blockchain submission coming soon. Deploy contract first.');
+  }
+
+  loadVault();
+</script>
+</body>
+</html>

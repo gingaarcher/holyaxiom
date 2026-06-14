@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofLens — Verify</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black:#000; --card:#111; --border:#1f1f1f; --green:#00ff88; --muted:#555; --text:#e8e8e8; --mono:'JetBrains Mono',monospace; }
+    body { background:var(--black); color:var(--text); font-family:var(--mono); min-height:100vh; }
+
+    nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.95); position:sticky; top:0; z-index:100; }
+    .logo { font-size:18px; font-weight:700; letter-spacing:0.1em; color:var(--green); }
+    .logo span { color:var(--text); }
+    nav a { color:var(--muted); text-decoration:none; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+    nav a:hover { color:var(--green); }
+    .nav-links { display:flex; gap:28px; }
+
+    .main { max-width:700px; margin:0 auto; padding:60px 32px; }
+
+    h1 { font-size:28px; font-weight:700; margin-bottom:8px; }
+    h1 em { color:var(--green); font-style:normal; }
+    .sub { font-size:13px; color:var(--muted); margin-bottom:40px; line-height:1.6; }
+
+    .search-bar { display:flex; gap:0; margin-bottom:32px; }
+    .search-bar input {
+      flex:1; padding:14px 16px;
+      background:var(--card); border:1px solid var(--border);
+      border-right:none; color:var(--text);
+      font-family:var(--mono); font-size:13px; outline:none;
+    }
+    .search-bar input:focus { border-color:var(--green); }
+    .search-bar button {
+      padding:14px 24px; background:var(--green);
+      border:none; cursor:pointer; font-family:var(--mono);
+      font-size:12px; font-weight:700; color:var(--black); letter-spacing:0.1em;
+    }
+
+    .result {
+      border:1px solid var(--border); background:var(--card);
+      padding:24px; display:none;
+    }
+    .result.visible { display:block; }
+    .result.valid   { border-color:var(--green); }
+    .result.invalid { border-color:#ff4444; }
+
+    .result-status { font-size:14px; font-weight:700; margin-bottom:16px; }
+    .result-status.valid   { color:var(--green); }
+    .result-status.invalid { color:#ff4444; }
+
+    .result-row { display:flex; gap:16px; margin-bottom:8px; font-size:12px; }
+    .result-label { color:var(--muted); min-width:140px; }
+    .result-value { color:var(--text); word-break:break-all; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PROOF<span>LENS</span></div>
+  <div class="nav-links">
+    <a href="/index.html">Feed</a>
+    <a href="/vault.html">Vault</a>
+    <a href="/blockchain.html">Verify</a>
+    <a href="/profile.html">Profile</a>
+  </div>
+</nav>
+
+<div class="main">
+  <h1>Verify a <em>Proof</em></h1>
+  <p class="sub">Paste any ProofLens hash to check its existence, timestamp, and release status on the Base blockchain.</p>
+
+  <div class="search-bar">
+    <input type="text" id="hashInput" placeholder="0x1a2b3c4d..." />
+    <button onclick="verify()">VERIFY</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="result-status" id="resultStatus"></div>
+    <div id="resultBody"></div>
+  </div>
+</div>
+
+<script src="../backend/auth.js"></script>
+<script src="../backend/blockchain.js"></script>
+<script>
+  async function verify() {
+    const hash   = document.getElementById('hashInput').value.trim();
+    const box    = document.getElementById('result');
+    const status = document.getElementById('resultStatus');
+    const body   = document.getElementById('resultBody');
+
+    if (!hash) return;
+
+    // Check local vault first
+    const index = JSON.parse(localStorage.getItem('prooflens_vault_index') || '[]');
+    let found = null;
+    for (const id of index) {
+      const proof = JSON.parse(localStorage.getItem('prooflens_vault_' + id) || '{}');
+      if (proof.fullHash === hash || proof.fullHash?.startsWith(hash)) {
+        found = proof; break;
+      }
+    }
+
+    box.className = 'result visible';
+
+    if (found) {
+      box.classList.add('valid');
+      status.className = 'result-status valid';
+      status.textContent = '✓ PROOF VALID — Found in local vault';
+      body.innerHTML = `
+        <div class="result-row"><span class="result-label">Hash</span><span class="result-value">${found.fullHash}</span></div>
+        <div class="result-row"><span class="result-label">Captured</span><span class="result-value">${new Date(found.captureStart).toLocaleString()}</span></div>
+        <div class="result-row"><span class="result-label">Duration</span><span class="result-value">${(found.durationMs/1000).toFixed(1)}s</span></div>
+        <div class="result-row"><span class="result-label">Chunks signed</span><span class="result-value">${found.chunkCount}</span></div>
+        <div class="result-row"><span class="result-label">Device</span><span class="result-value">${found.deviceId}</span></div>
+        <div class="result-row"><span class="result-label">Blockchain</span><span class="result-value" style="color:var(--muted)">Pending deployment</span></div>
+      `;
+    } else {
+      box.classList.add('invalid');
+      status.className = 'result-status invalid';
+      status.textContent = '✗ PROOF NOT FOUND';
+      body.innerHTML = '<div style="font-size:12px;color:var(--muted)">This hash does not exist in the local vault. Blockchain lookup requires contract deployment on Base.</div>';
+    }
+  }
+
+  document.getElementById('hashInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') verify();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>HolyAxiom — Verify Proof</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-mark">⬡</div>
+      <div>
+        <div>HolyAxiom</div>
+        <div class="logo-sub">Proof Verifier</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" onclick="location.href='index.html'" style="font-size:12px;padding:8px 14px">← Record</button>
+      <button class="btn btn-ghost" onclick="location.href='language.html'" style="font-size:12px;padding:8px 14px">Stele ↗</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Input card -->
+    <div class="card">
+      <div class="card-title">Verify a Proof</div>
+      <p style="color:var(--text-dim);font-size:13px;margin-bottom:20px">
+        Drop a HolyAxiom proof JSON, paste a chain root, or enter a session ID.
+        Verification is fully local — no server required.
+      </p>
+
+      <!-- Drop zone -->
+      <div id="drop-zone" style="
+        border: 2px dashed var(--border); border-radius: var(--radius-lg);
+        padding: 40px; text-align: center; cursor: pointer; transition: all 0.2s ease;
+        margin-bottom: 16px;
+      ">
+        <div style="font-size:36px;margin-bottom:8px">📋</div>
+        <div style="color:var(--text-dim);font-size:14px">Drop proof JSON here</div>
+        <div style="color:var(--text-muted);font-size:12px;margin-top:4px">or click to browse</div>
+        <input id="file-input" type="file" accept=".json" style="display:none">
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="chain-root-input" type="text"
+          placeholder="Or paste chain root / session ID…"
+          style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);
+                 padding:10px 14px;color:var(--text);font-family:var(--mono);font-size:12px;outline:none"
+          onkeydown="if(event.key==='Enter')document.getElementById('verify-root-btn').click()">
+        <button id="verify-root-btn" class="btn btn-primary">Verify</button>
+      </div>
+    </div>
+
+    <!-- Verification result -->
+    <div id="result-card" class="card" style="display:none">
+      <div class="card-title">Verification Result</div>
+      <div id="result-content"></div>
+    </div>
+
+    <!-- Stele formal verification -->
+    <div id="stele-card" class="card" style="display:none">
+      <div class="card-title">Stele Formal Verification</div>
+      <div id="stele-content"></div>
+    </div>
+
+    <!-- Proof details -->
+    <div id="details-card" class="card" style="display:none">
+      <div class="card-title">Proof Metadata</div>
+      <div id="details-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast-stack"></div>
+
+<script type="module" src="js/verify.js"></script>
+</body>
+</html>

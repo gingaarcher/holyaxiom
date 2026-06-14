@@ -1,0 +1,276 @@
+[2026-05-23T05:15:15.049Z] HolyAxiom Overnight Runner starting
+[2026-05-23T05:15:15.052Z] Providers: Anthropic=true, Groq=false, Gemini=false, Together=false
+[2026-05-23T05:15:15.052Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:15:15.052Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-05-23T05:15:15.052Z] Mode: QUOTA-CONSERVING (Anthropic only)
+[2026-05-23T05:15:15.053Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:15:15.053Z]   → Running research-hardware...
+[2026-05-23T05:15:15.078Z]   → Running research-crypto...
+[2026-05-23T05:15:15.079Z]   → Running research-patent...
+[2026-05-23T05:15:47.908Z]   ✓ research-crypto done in 32.8s (4096 tokens)
+[2026-05-23T05:15:47.909Z]   ✓ Saved to vault: research/crypto/2026-05-23.md
+[2026-05-23T05:15:52.163Z]   ✓ research-hardware done in 37.1s (4096 tokens)
+[2026-05-23T05:15:52.164Z]   ✓ Saved to vault: research/hardware-security/2026-05-23.md
+[2026-05-23T05:15:58.520Z]   ✓ research-patent done in 43.4s (4096 tokens)
+[2026-05-23T05:15:58.522Z]   ✓ Saved to vault: research/patent/2026-05-23.md
+[2026-05-23T05:15:58.522Z] 
+Cycle A complete: 3 succeeded, 0 failed
+[2026-05-23T05:16:06.715Z] HolyAxiom Overnight Runner starting
+[2026-05-23T05:16:06.718Z] Providers: Anthropic=true, Groq=false, Gemini=false, Together=false
+[2026-05-23T05:16:06.719Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:16:06.719Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-05-23T05:16:06.719Z] Mode: QUOTA-CONSERVING (Anthropic only)
+[2026-05-23T05:16:06.719Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:16:06.719Z]   → Running research-language...
+[2026-05-23T05:16:06.736Z]   → Running engineering...
+[2026-05-23T05:16:06.737Z]   → Running code-builder...
+[2026-05-23T05:16:27.330Z]   ✓ code-builder done in 20.6s (4096 tokens)
+[2026-05-23T05:16:27.331Z]   ✓ Saved to vault: code/2026-05-23.md
+[2026-05-23T05:16:39.411Z]   ✓ research-language done in 32.7s (4096 tokens)
+[2026-05-23T05:16:39.413Z]   ✓ Saved to vault: research/language-theory/2026-05-23.md
+[2026-05-23T05:16:40.230Z]   ✓ engineering done in 33.5s (4096 tokens)
+[2026-05-23T05:16:40.231Z]   ✓ Saved to vault: engineering/2026-05-23.md
+[2026-05-23T05:16:40.231Z] 
+Cycle B complete: 3 succeeded, 0 failed
+[2026-05-23T05:18:10.258Z] HolyAxiom Overnight Runner starting
+[2026-05-23T05:18:10.261Z] Providers: Anthropic=true, Groq=false, Gemini=false, Together=false
+[2026-05-23T05:18:10.261Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:18:10.261Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-05-23T05:18:10.261Z] Mode: QUOTA-CONSERVING (Anthropic only)
+[2026-05-23T05:18:10.261Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:18:10.261Z]   → Running research-quantum...
+[2026-05-23T05:18:10.278Z]   → Running research-optical...
+[2026-05-23T05:18:10.279Z]   → Running research-market...
+[2026-05-23T05:18:40.615Z]   ✓ research-optical done in 30.3s (4096 tokens)
+[2026-05-23T05:18:40.616Z]   ✓ Saved to vault: research/optical/2026-05-23.md
+[2026-05-23T05:18:45.634Z]   ✓ research-quantum done in 35.4s (3388 tokens)
+[2026-05-23T05:18:45.635Z]   ✓ Saved to vault: research/quantum/2026-05-23.md
+[2026-05-23T05:18:54.135Z]   ✓ research-market done in 43.9s (4096 tokens)
+[2026-05-23T05:18:54.136Z]   ✓ Saved to vault: research/market/2026-05-23.md
+[2026-05-23T05:18:54.136Z] 
+Cycle C complete: 3 succeeded, 0 failed
+[2026-05-23T05:18:59.634Z] HolyAxiom Overnight Runner starting
+[2026-05-23T05:18:59.637Z] Providers: Anthropic=true, Groq=false, Gemini=false, Together=false
+[2026-05-23T05:18:59.638Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:18:59.638Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-05-23T05:18:59.638Z] Mode: QUOTA-CONSERVING (Anthropic only)
+[2026-05-23T05:18:59.638Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:18:59.638Z]   → Running research-distributed...
+[2026-05-23T05:18:59.655Z]   → Running pattern-synthesis...
+[2026-05-23T05:18:59.656Z]   → Running daily-brief...
+[2026-05-23T05:19:13.668Z]   ✓ pattern-synthesis done in 14.0s (1020 tokens)
+[2026-05-23T05:19:13.669Z]   ✓ Saved to vault: patterns/2026-05-23.md
+[2026-05-23T05:19:20.981Z]   ✓ daily-brief done in 21.3s (1653 tokens)
+[2026-05-23T05:19:20.983Z]   ✓ Saved to vault: briefs/2026-05-23.md
+[2026-05-23T05:19:32.059Z]   ✓ research-distributed done in 32.4s (4096 tokens)
+[2026-05-23T05:19:32.060Z]   ✓ Saved to vault: research/distributed/2026-05-23.md
+[2026-05-23T05:19:32.061Z] 
+Cycle D complete: 3 succeeded, 0 failed
+[2026-05-23T05:24:06.175Z] HolyAxiom Agent Runner — 2026-05-23T05:24:06.175Z
+[2026-05-23T05:24:06.180Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-05-23T05:24:06.180Z] 
+████████████████████████████████████████████████████████████
+[2026-05-23T05:24:06.180Z] FULL SWEEP — all 4 cycles, 12 agents
+[2026-05-23T05:24:06.180Z] ████████████████████████████████████████████████████████████
+[2026-05-23T05:24:06.180Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:24:06.180Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-05-23T05:24:06.180Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:24:06.180Z]   → Running research-hardware...
+[2026-05-23T05:24:06.209Z]   → Running research-crypto...
+[2026-05-23T05:24:06.210Z]   → Running research-patent...
+[2026-05-23T05:24:42.330Z]   ✓ research-crypto done in 36.1s (4096 tokens)
+[2026-05-23T05:24:42.332Z]   ✓ Saved to vault: research/crypto/2026-05-23.md
+[2026-05-23T05:24:46.088Z]   ✓ research-patent done in 39.9s (4091 tokens)
+[2026-05-23T05:24:46.089Z]   ✓ Saved to vault: research/patent/2026-05-23.md
+[2026-05-23T05:24:51.450Z]   ✓ research-hardware done in 45.3s (4096 tokens)
+[2026-05-23T05:24:51.453Z]   ✓ Saved to vault: research/hardware-security/2026-05-23.md
+[2026-05-23T05:24:51.454Z] Cycle A complete: 3 succeeded, 0 failed
+[2026-05-23T05:24:51.454Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:24:51.454Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-05-23T05:24:51.454Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:24:51.454Z]   → Running research-language...
+[2026-05-23T05:24:51.455Z]   → Running engineering...
+[2026-05-23T05:24:51.457Z]   → Running code-builder...
+[2026-05-23T05:25:12.984Z]   ✓ code-builder done in 21.5s (4096 tokens)
+[2026-05-23T05:25:12.987Z]   ✓ Saved to vault: code/2026-05-23.md
+[2026-05-23T05:25:23.510Z]   ✓ research-language done in 32.1s (4096 tokens)
+[2026-05-23T05:25:23.513Z]   ✓ Saved to vault: research/language-theory/2026-05-23.md
+[2026-05-23T05:25:23.698Z]   ✓ engineering done in 32.2s (4096 tokens)
+[2026-05-23T05:25:23.700Z]   ✓ Saved to vault: engineering/2026-05-23.md
+[2026-05-23T05:25:23.701Z] Cycle B complete: 3 succeeded, 0 failed
+[2026-05-23T05:25:23.701Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:25:23.701Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-05-23T05:25:23.701Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:25:23.701Z]   → Running research-quantum...
+[2026-05-23T05:25:23.701Z]   → Running research-optical...
+[2026-05-23T05:25:23.701Z]   → Running research-market...
+[2026-05-23T05:25:56.168Z]   ✓ research-optical done in 32.5s (4096 tokens)
+[2026-05-23T05:25:56.172Z]   ✓ Saved to vault: research/optical/2026-05-23.md
+[2026-05-23T05:25:57.243Z]   ✓ research-quantum done in 33.5s (3189 tokens)
+[2026-05-23T05:25:57.247Z]   ✓ Saved to vault: research/quantum/2026-05-23.md
+[2026-05-23T05:26:09.995Z]   ✓ research-market done in 46.3s (4096 tokens)
+[2026-05-23T05:26:09.997Z]   ✓ Saved to vault: research/market/2026-05-23.md
+[2026-05-23T05:26:09.998Z] Cycle C complete: 3 succeeded, 0 failed
+[2026-05-23T05:26:09.998Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T05:26:09.998Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-05-23T05:26:09.998Z] ════════════════════════════════════════════════════════════
+[2026-05-23T05:26:09.999Z]   → Running research-distributed...
+[2026-05-23T05:26:09.999Z]   → Running pattern-synthesis...
+[2026-05-23T05:26:10.000Z]   → Running daily-brief...
+[2026-05-23T05:26:30.985Z]   ✓ daily-brief done in 21.0s (1684 tokens)
+[2026-05-23T05:26:30.989Z]   ✓ Saved to vault: briefs/2026-05-23.md
+[2026-05-23T05:26:31.565Z]   ✓ pattern-synthesis done in 21.6s (1622 tokens)
+[2026-05-23T05:26:31.568Z]   ✓ Saved to vault: patterns/2026-05-23.md
+[2026-05-23T05:26:44.604Z]   ✓ research-distributed done in 34.6s (4096 tokens)
+[2026-05-23T05:26:44.608Z]   ✓ Saved to vault: research/distributed/2026-05-23.md
+[2026-05-23T05:26:44.608Z] Cycle D complete: 3 succeeded, 0 failed
+[2026-05-23T05:26:44.608Z] 
+████████████████████████████████████████████████████████████
+[2026-05-23T05:26:44.608Z] FULL SWEEP DONE in 158s — 12 agents succeeded, 0 failed
+[2026-05-23T05:26:44.608Z] Results: A:3/3 | B:3/3 | C:3/3 | D:3/3
+[2026-05-23T05:26:44.608Z] ████████████████████████████████████████████████████████████
+
+[2026-05-23T05:26:44.609Z] Total runs to date: 5
+[2026-05-23T08:08:13.771Z] HolyAxiom Agent Runner — 2026-05-23T08:08:13.771Z
+[2026-05-23T08:08:13.775Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-05-23T08:08:13.776Z] 
+████████████████████████████████████████████████████████████
+[2026-05-23T08:08:13.776Z] FULL SWEEP — all 4 cycles, 12 agents
+[2026-05-23T08:08:13.776Z] ████████████████████████████████████████████████████████████
+[2026-05-23T08:08:13.776Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T08:08:13.776Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-05-23T08:08:13.776Z] ════════════════════════════════════════════════════════════
+[2026-05-23T08:08:13.776Z]   → Running research-hardware...
+[2026-05-23T08:08:13.803Z]   → Running research-crypto...
+[2026-05-23T08:08:13.803Z]   → Running research-patent...
+[2026-05-23T08:26:03.448Z]   ✗ research-hardware failed: Timeout
+[2026-05-23T08:26:03.449Z]   ✗ research-crypto failed: Timeout
+[2026-05-23T08:26:03.449Z]   ✗ research-patent failed: read ECONNRESET
+[2026-05-23T08:26:03.449Z] Cycle A complete: 0 succeeded, 3 failed
+[2026-05-23T08:26:03.449Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T08:26:03.450Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-05-23T08:26:03.450Z] ════════════════════════════════════════════════════════════
+[2026-05-23T08:26:03.450Z]   → Running research-language...
+[2026-05-23T08:26:03.451Z]   → Running engineering...
+[2026-05-23T08:26:03.452Z]   → Running code-builder...
+[2026-05-23T08:26:23.671Z]   ✓ code-builder done in 20.2s (4096 tokens)
+[2026-05-23T08:26:23.674Z]   ✓ Saved to vault: code/2026-05-23.md
+[2026-05-23T08:26:35.835Z]   ✓ engineering done in 32.4s (4096 tokens)
+[2026-05-23T08:26:35.836Z]   ✓ Saved to vault: engineering/2026-05-23.md
+[2026-05-23T08:26:37.575Z]   ✓ research-language done in 34.1s (4096 tokens)
+[2026-05-23T08:26:37.577Z]   ✓ Saved to vault: research/language-theory/2026-05-23.md
+[2026-05-23T08:26:37.577Z] Cycle B complete: 3 succeeded, 0 failed
+[2026-05-23T08:26:37.577Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T08:26:37.577Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-05-23T08:26:37.577Z] ════════════════════════════════════════════════════════════
+[2026-05-23T08:26:37.577Z]   → Running research-quantum...
+[2026-05-23T08:26:37.578Z]   → Running research-optical...
+[2026-05-23T08:26:37.579Z]   → Running research-market...
+[2026-05-23T08:27:10.341Z]   ✓ research-quantum done in 32.8s (2792 tokens)
+[2026-05-23T08:27:10.343Z]   ✓ Saved to vault: research/quantum/2026-05-23.md
+[2026-05-23T08:27:10.960Z]   ✓ research-optical done in 33.4s (4096 tokens)
+[2026-05-23T08:27:10.964Z]   ✓ Saved to vault: research/optical/2026-05-23.md
+[2026-05-23T08:27:20.675Z]   ✓ research-market done in 43.1s (4096 tokens)
+[2026-05-23T08:27:20.677Z]   ✓ Saved to vault: research/market/2026-05-23.md
+[2026-05-23T08:27:20.678Z] Cycle C complete: 3 succeeded, 0 failed
+[2026-05-23T08:27:20.678Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T08:27:20.678Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-05-23T08:27:20.678Z] ════════════════════════════════════════════════════════════
+[2026-05-23T08:27:20.678Z]   → Running research-distributed...
+[2026-05-23T08:27:20.679Z]   → Running pattern-synthesis...
+[2026-05-23T08:27:20.680Z]   → Running daily-brief...
+[2026-05-23T08:27:43.495Z]   ✓ pattern-synthesis done in 22.8s (1572 tokens)
+[2026-05-23T08:27:43.498Z]   ✓ Saved to vault: patterns/2026-05-23.md
+[2026-05-23T08:27:44.597Z]   ✓ daily-brief done in 23.9s (1597 tokens)
+[2026-05-23T08:27:44.601Z]   ✓ Saved to vault: briefs/2026-05-23.md
+[2026-05-23T08:27:49.544Z]   ✓ research-distributed done in 28.9s (4096 tokens)
+[2026-05-23T08:27:49.546Z]   ✓ Saved to vault: research/distributed/2026-05-23.md
+[2026-05-23T08:27:49.547Z] Cycle D complete: 3 succeeded, 0 failed
+[2026-05-23T08:27:49.547Z] 
+████████████████████████████████████████████████████████████
+[2026-05-23T08:27:49.547Z] FULL SWEEP DONE in 1176s — 9 agents succeeded, 3 failed
+[2026-05-23T08:27:49.547Z] Results: A:0/3 | B:3/3 | C:3/3 | D:3/3
+[2026-05-23T08:27:49.547Z] ████████████████████████████████████████████████████████████
+
+[2026-05-23T08:27:49.547Z] Total runs to date: 6
+[2026-05-23T11:10:14.323Z] HolyAxiom Agent Runner — 2026-05-23T11:10:14.323Z
+[2026-05-23T11:10:14.328Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-05-23T11:10:14.328Z] 
+████████████████████████████████████████████████████████████
+[2026-05-23T11:10:14.328Z] FULL SWEEP — all 4 cycles, 12 agents
+[2026-05-23T11:10:14.328Z] ████████████████████████████████████████████████████████████
+[2026-05-23T11:10:14.328Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T11:10:14.328Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-05-23T11:10:14.328Z] ════════════════════════════════════════════════════════════
+[2026-05-23T11:10:14.329Z]   → Running research-hardware...
+[2026-05-23T11:10:14.347Z]   → Running research-crypto...
+[2026-05-23T11:10:14.348Z]   → Running research-patent...
+[2026-05-23T11:10:48.268Z]   ✓ research-crypto done in 33.9s (4096 tokens)
+[2026-05-23T11:10:48.271Z]   ✓ Saved to vault: research/crypto/2026-05-23.md
+[2026-05-23T11:10:49.144Z]   ✓ research-patent done in 34.8s (3391 tokens)
+[2026-05-23T11:10:49.147Z]   ✓ Saved to vault: research/patent/2026-05-23.md
+[2026-05-23T11:10:53.751Z]   ✓ research-hardware done in 39.4s (4096 tokens)
+[2026-05-23T11:10:53.754Z]   ✓ Saved to vault: research/hardware-security/2026-05-23.md
+[2026-05-23T11:10:53.755Z] Cycle A complete: 3 succeeded, 0 failed
+[2026-05-23T11:10:53.755Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T11:10:53.755Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-05-23T11:10:53.755Z] ════════════════════════════════════════════════════════════
+[2026-05-23T11:10:53.755Z]   → Running research-language...
+[2026-05-23T11:10:53.756Z]   → Running engineering...
+[2026-05-23T11:10:53.756Z]   → Running code-builder...
+[2026-05-23T11:11:15.562Z]   ✓ code-builder done in 21.8s (4096 tokens)
+[2026-05-23T11:11:15.566Z]   ✓ Saved to vault: code/2026-05-23.md
+[2026-05-23T11:11:24.471Z]   ✓ engineering done in 30.7s (4096 tokens)
+[2026-05-23T11:11:24.474Z]   ✓ Saved to vault: engineering/2026-05-23.md
+[2026-05-23T11:11:29.385Z]   ✓ research-language done in 35.6s (4096 tokens)
+[2026-05-23T11:11:29.389Z]   ✓ Saved to vault: research/language-theory/2026-05-23.md
+[2026-05-23T11:11:29.389Z] Cycle B complete: 3 succeeded, 0 failed
+[2026-05-23T11:11:29.389Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T11:11:29.390Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-05-23T11:11:29.390Z] ════════════════════════════════════════════════════════════
+[2026-05-23T11:11:29.390Z]   → Running research-quantum...
+[2026-05-23T11:11:29.390Z]   → Running research-optical...
+[2026-05-23T11:11:29.390Z]   → Running research-market...
+[2026-05-23T11:11:58.813Z]   ✓ research-optical done in 29.4s (4096 tokens)
+[2026-05-23T11:11:58.816Z]   ✓ Saved to vault: research/optical/2026-05-23.md
+[2026-05-23T11:12:06.460Z]   ✓ research-quantum done in 37.1s (3793 tokens)
+[2026-05-23T11:12:06.463Z]   ✓ Saved to vault: research/quantum/2026-05-23.md
+[2026-05-23T11:12:10.198Z]   ✓ research-market done in 40.8s (4096 tokens)
+[2026-05-23T11:12:10.202Z]   ✓ Saved to vault: research/market/2026-05-23.md
+[2026-05-23T11:12:10.202Z] Cycle C complete: 3 succeeded, 0 failed
+[2026-05-23T11:12:10.202Z] 
+════════════════════════════════════════════════════════════
+[2026-05-23T11:12:10.202Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-05-23T11:12:10.202Z] ════════════════════════════════════════════════════════════
+[2026-05-23T11:12:10.202Z]   → Running research-distributed...
+[2026-05-23T11:12:10.202Z]   → Running pattern-synthesis...
+[2026-05-23T11:12:10.203Z]   → Running daily-brief...
+[2026-05-23T11:12:28.982Z]   ✓ pattern-synthesis done in 18.8s (1298 tokens)
+[2026-05-23T11:12:28.986Z]   ✓ Saved to vault: patterns/2026-05-23.md
+[2026-05-23T11:12:31.045Z]   ✓ daily-brief done in 20.8s (1610 tokens)
+[2026-05-23T11:12:31.050Z]   ✓ Saved to vault: briefs/2026-05-23.md
+[2026-05-23T11:12:39.428Z]   ✓ research-distributed done in 29.2s (4096 tokens)
+[2026-05-23T11:12:39.432Z]   ✓ Saved to vault: research/distributed/2026-05-23.md
+[2026-05-23T11:12:39.433Z] Cycle D complete: 3 succeeded, 0 failed
+[2026-05-23T11:12:39.433Z] 
+████████████████████████████████████████████████████████████
+[2026-05-23T11:12:39.433Z] FULL SWEEP DONE in 145s — 12 agents succeeded, 0 failed
+[2026-05-23T11:12:39.433Z] Results: A:3/3 | B:3/3 | C:3/3 | D:3/3
+[2026-05-23T11:12:39.433Z] ████████████████████████████████████████████████████████████
+
+[2026-05-23T11:12:39.434Z] Total runs to date: 7

@@ -1,0 +1,210 @@
+[2026-06-12T02:09:28.971Z] HolyAxiom Agent Runner — 2026-06-12T02:09:28.971Z
+[2026-06-12T02:09:28.972Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-06-12T02:09:28.972Z] 
+████████████████████████████████████████████████████████████
+[2026-06-12T02:09:28.972Z] FULL SWEEP — all 5 cycles, 15 agents
+[2026-06-12T02:09:28.972Z] ████████████████████████████████████████████████████████████
+[2026-06-12T02:09:28.972Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T02:09:28.972Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-06-12T02:09:28.972Z] ════════════════════════════════════════════════════════════
+[2026-06-12T02:09:28.972Z]   → Running research-hardware...
+[2026-06-12T02:09:28.983Z]   → Running research-crypto...
+[2026-06-12T02:09:28.984Z]   → Running research-patent...
+[2026-06-12T02:26:25.850Z]   ✗ research-hardware failed: read ETIMEDOUT
+[2026-06-12T02:26:25.851Z]   ✗ research-crypto failed: read ETIMEDOUT
+[2026-06-12T02:26:25.851Z]   ✗ research-patent failed: read ETIMEDOUT
+[2026-06-12T02:26:25.852Z] Cycle A complete: 0 succeeded, 3 failed
+[2026-06-12T02:26:25.852Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T02:26:25.853Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-06-12T02:26:25.853Z] ════════════════════════════════════════════════════════════
+[2026-06-12T02:26:25.853Z]   → Running research-language...
+[2026-06-12T02:26:25.855Z]   → Running engineering...
+[2026-06-12T02:26:25.858Z]   → Running code-builder...
+[2026-06-12T02:36:48.651Z]   ✗ research-language failed: Timeout
+[2026-06-12T02:36:48.654Z]   ✗ engineering failed: Timeout
+[2026-06-12T02:36:48.655Z]   ✗ code-builder failed: Timeout
+[2026-06-12T02:36:48.655Z] Cycle B complete: 0 succeeded, 3 failed
+[2026-06-12T02:36:48.655Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T02:36:48.655Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-06-12T02:36:48.655Z] ════════════════════════════════════════════════════════════
+[2026-06-12T02:36:48.655Z]   → Running research-quantum...
+[2026-06-12T02:36:48.657Z]   → Running research-optical...
+[2026-06-12T02:36:48.658Z]   → Running research-market...
+[2026-06-12T02:36:48.661Z]   ✗ research-quantum failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.661Z]   ✗ research-optical failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.661Z]   ✗ research-market failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.662Z] Cycle C complete: 0 succeeded, 3 failed
+[2026-06-12T02:36:48.662Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T02:36:48.662Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-06-12T02:36:48.662Z] ════════════════════════════════════════════════════════════
+[2026-06-12T02:36:48.662Z]   → Running research-distributed...
+[2026-06-12T02:36:48.663Z]   → Running pattern-synthesis...
+[2026-06-12T02:36:48.663Z]   → Running daily-brief...
+[2026-06-12T02:36:48.665Z]   ✗ research-distributed failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.665Z]   ✗ pattern-synthesis failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.665Z]   ✗ daily-brief failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.665Z] Cycle D complete: 0 succeeded, 3 failed
+[2026-06-12T02:36:48.665Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T02:36:48.665Z] Starting Cycle E: [stele-builder, website-builder, chip-integrator]
+[2026-06-12T02:36:48.666Z] ════════════════════════════════════════════════════════════
+[2026-06-12T02:36:48.666Z]   ⚡ Pre-flight: running stele tests before build cycle...
+[2026-06-12T02:36:48.831Z]   ✓ Stele tests: PASSING
+[2026-06-12T02:36:48.831Z]   → Running stele-builder...
+[2026-06-12T02:36:48.831Z]   → Running website-builder...
+[2026-06-12T02:36:48.831Z]   → Running chip-integrator...
+[2026-06-12T02:36:48.833Z]   ✗ stele-builder failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.833Z]   ✗ website-builder failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.833Z]   ✗ chip-integrator failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T02:36:48.833Z] Cycle E complete: 0 succeeded, 3 failed
+[2026-06-12T02:36:48.833Z] 
+████████████████████████████████████████████████████████████
+[2026-06-12T02:36:48.833Z] FULL SWEEP DONE in 1640s — 0 agents succeeded, 15 failed
+[2026-06-12T02:36:48.833Z] Results: A:0/3 | B:0/3 | C:0/3 | D:0/3 | E:0/3
+[2026-06-12T02:36:48.833Z] ████████████████████████████████████████████████████████████
+
+[2026-06-12T02:36:48.834Z] Total runs to date: 61
+[2026-06-12T07:03:56.014Z] HolyAxiom Agent Runner — 2026-06-12T07:03:56.014Z
+[2026-06-12T07:03:56.015Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-06-12T07:03:56.015Z] 
+████████████████████████████████████████████████████████████
+[2026-06-12T07:03:56.015Z] FULL SWEEP — all 5 cycles, 15 agents
+[2026-06-12T07:03:56.015Z] ████████████████████████████████████████████████████████████
+[2026-06-12T07:03:56.015Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T07:03:56.015Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-06-12T07:03:56.015Z] ════════════════════════════════════════════════════════════
+[2026-06-12T07:03:56.015Z]   → Running research-hardware...
+[2026-06-12T07:03:56.026Z]   → Running research-crypto...
+[2026-06-12T07:03:56.027Z]   → Running research-patent...
+[2026-06-12T07:22:56.325Z]   ✗ research-hardware failed: Timeout
+[2026-06-12T07:22:56.328Z]   ✗ research-crypto failed: Timeout
+[2026-06-12T07:22:56.328Z]   ✗ research-patent failed: read ETIMEDOUT
+[2026-06-12T07:22:56.328Z] Cycle A complete: 0 succeeded, 3 failed
+[2026-06-12T07:22:56.328Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T07:22:56.329Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-06-12T07:22:56.329Z] ════════════════════════════════════════════════════════════
+[2026-06-12T07:22:56.329Z]   → Running research-language...
+[2026-06-12T07:22:56.330Z]   → Running engineering...
+[2026-06-12T07:22:56.331Z]   → Running code-builder...
+[2026-06-12T07:30:55.511Z]   ✗ research-language failed: connect EHOSTUNREACH 2607:6bc0::10:443 - Local (:::59216)
+[2026-06-12T07:30:55.512Z]   ✗ engineering failed: connect EHOSTUNREACH 2607:6bc0::10:443 - Local (:::59215)
+[2026-06-12T07:30:55.513Z]   ✗ code-builder failed: Timeout
+[2026-06-12T07:30:55.513Z] Cycle B complete: 0 succeeded, 3 failed
+[2026-06-12T07:30:55.513Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T07:30:55.513Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-06-12T07:30:55.514Z] ════════════════════════════════════════════════════════════
+[2026-06-12T07:30:55.514Z]   → Running research-quantum...
+[2026-06-12T07:30:55.516Z]   → Running research-optical...
+[2026-06-12T07:30:55.517Z]   → Running research-market...
+[2026-06-12T07:30:55.519Z]   ✗ research-quantum failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.520Z]   ✗ research-optical failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.520Z]   ✗ research-market failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.520Z] Cycle C complete: 0 succeeded, 3 failed
+[2026-06-12T07:30:55.520Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T07:30:55.520Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-06-12T07:30:55.520Z] ════════════════════════════════════════════════════════════
+[2026-06-12T07:30:55.520Z]   → Running research-distributed...
+[2026-06-12T07:30:55.521Z]   → Running pattern-synthesis...
+[2026-06-12T07:30:55.521Z]   → Running daily-brief...
+[2026-06-12T07:30:55.523Z]   ✗ research-distributed failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.524Z]   ✗ pattern-synthesis failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.524Z]   ✗ daily-brief failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.524Z] Cycle D complete: 0 succeeded, 3 failed
+[2026-06-12T07:30:55.524Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T07:30:55.524Z] Starting Cycle E: [stele-builder, website-builder, chip-integrator]
+[2026-06-12T07:30:55.524Z] ════════════════════════════════════════════════════════════
+[2026-06-12T07:30:55.524Z]   ⚡ Pre-flight: running stele tests before build cycle...
+[2026-06-12T07:30:55.682Z]   ✓ Stele tests: PASSING
+[2026-06-12T07:30:55.683Z]   → Running stele-builder...
+[2026-06-12T07:30:55.683Z]   → Running website-builder...
+[2026-06-12T07:30:55.683Z]   → Running chip-integrator...
+[2026-06-12T07:30:55.685Z]   ✗ stele-builder failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.685Z]   ✗ website-builder failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.685Z]   ✗ chip-integrator failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T07:30:55.685Z] Cycle E complete: 0 succeeded, 3 failed
+[2026-06-12T07:30:55.685Z] 
+████████████████████████████████████████████████████████████
+[2026-06-12T07:30:55.685Z] FULL SWEEP DONE in 1620s — 0 agents succeeded, 15 failed
+[2026-06-12T07:30:55.685Z] Results: A:0/3 | B:0/3 | C:0/3 | D:0/3 | E:0/3
+[2026-06-12T07:30:55.685Z] ████████████████████████████████████████████████████████████
+
+[2026-06-12T07:30:55.686Z] Total runs to date: 62
+[2026-06-12T16:11:59.576Z] HolyAxiom Agent Runner — 2026-06-12T16:11:59.576Z
+[2026-06-12T16:11:59.576Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-06-12T16:11:59.576Z] 
+████████████████████████████████████████████████████████████
+[2026-06-12T16:11:59.577Z] FULL SWEEP — all 5 cycles, 15 agents
+[2026-06-12T16:11:59.577Z] ████████████████████████████████████████████████████████████
+[2026-06-12T16:11:59.577Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T16:11:59.577Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-06-12T16:11:59.577Z] ════════════════════════════════════════════════════════════
+[2026-06-12T16:11:59.577Z]   → Running research-hardware...
+[2026-06-12T16:11:59.588Z]   → Running research-crypto...
+[2026-06-12T16:11:59.588Z]   → Running research-patent...
+[2026-06-12T16:30:55.354Z]   ✗ research-hardware failed: Timeout
+[2026-06-12T16:30:55.357Z]   ✗ research-crypto failed: Timeout
+[2026-06-12T16:30:55.357Z]   ✗ research-patent failed: read ETIMEDOUT
+[2026-06-12T16:30:55.357Z] Cycle A complete: 0 succeeded, 3 failed
+[2026-06-12T16:30:55.358Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T16:30:55.358Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-06-12T16:30:55.358Z] ════════════════════════════════════════════════════════════
+[2026-06-12T16:30:55.358Z]   → Running research-language...
+[2026-06-12T16:30:55.360Z]   → Running engineering...
+[2026-06-12T16:30:55.361Z]   → Running code-builder...
+[2026-06-12T16:39:00.183Z]   ✗ research-language failed: Timeout
+[2026-06-12T16:39:00.184Z]   ✗ engineering failed: Timeout
+[2026-06-12T16:39:00.184Z]   ✗ code-builder failed: Timeout
+[2026-06-12T16:39:00.184Z] Cycle B complete: 0 succeeded, 3 failed
+[2026-06-12T16:39:00.184Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T16:39:00.184Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-06-12T16:39:00.184Z] ════════════════════════════════════════════════════════════
+[2026-06-12T16:39:00.184Z]   → Running research-quantum...
+[2026-06-12T16:39:00.186Z]   → Running research-optical...
+[2026-06-12T16:39:00.187Z]   → Running research-market...
+[2026-06-12T16:54:23.612Z]   ✗ research-quantum failed: Timeout
+[2026-06-12T16:54:23.613Z]   ✗ research-optical failed: Timeout
+[2026-06-12T16:54:23.613Z]   ✗ research-market failed: Timeout
+[2026-06-12T16:54:23.614Z] Cycle C complete: 0 succeeded, 3 failed
+[2026-06-12T16:54:23.614Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T16:54:23.614Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-06-12T16:54:23.614Z] ════════════════════════════════════════════════════════════
+[2026-06-12T16:54:23.614Z]   → Running research-distributed...
+[2026-06-12T16:54:23.616Z]   → Running pattern-synthesis...
+[2026-06-12T16:54:23.617Z]   → Running daily-brief...
+[2026-06-12T16:54:23.619Z]   ✗ research-distributed failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T16:54:23.620Z]   ✗ pattern-synthesis failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T16:54:23.620Z]   ✗ daily-brief failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T16:54:23.620Z] Cycle D complete: 0 succeeded, 3 failed
+[2026-06-12T16:54:23.620Z] 
+════════════════════════════════════════════════════════════
+[2026-06-12T16:54:23.620Z] Starting Cycle E: [stele-builder, website-builder, chip-integrator]
+[2026-06-12T16:54:23.620Z] ════════════════════════════════════════════════════════════
+[2026-06-12T16:54:23.620Z]   ⚡ Pre-flight: running stele tests before build cycle...
+[2026-06-12T16:54:23.782Z]   ✓ Stele tests: PASSING
+[2026-06-12T16:54:23.783Z]   → Running stele-builder...
+[2026-06-12T16:54:23.783Z]   → Running website-builder...
+[2026-06-12T16:54:23.783Z]   → Running chip-integrator...
+[2026-06-12T16:54:23.785Z]   ✗ stele-builder failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T16:54:23.785Z]   ✗ website-builder failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T16:54:23.785Z]   ✗ chip-integrator failed: getaddrinfo ENOTFOUND api.anthropic.com
+[2026-06-12T16:54:23.785Z] Cycle E complete: 0 succeeded, 3 failed
+[2026-06-12T16:54:23.785Z] 
+████████████████████████████████████████████████████████████
+[2026-06-12T16:54:23.785Z] FULL SWEEP DONE in 2544s — 0 agents succeeded, 15 failed
+[2026-06-12T16:54:23.785Z] Results: A:0/3 | B:0/3 | C:0/3 | D:0/3 | E:0/3
+[2026-06-12T16:54:23.785Z] ████████████████████████████████████████████████████████████
+
+[2026-06-12T16:54:23.786Z] Total runs to date: 63

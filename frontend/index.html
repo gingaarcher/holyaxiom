@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofLens — Visions Feed</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:  #000000;
+      --dark:   #0a0a0a;
+      --card:   #111111;
+      --border: #1f1f1f;
+      --green:  #00ff88;
+      --green2: #00cc6a;
+      --muted:  #555555;
+      --text:   #e8e8e8;
+      --mono:   'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: var(--mono);
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0;
+      background: rgba(0,0,0,0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--green);
+    }
+
+    .logo span { color: var(--text); }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--green); }
+
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+
+    .nav-record {
+      background: var(--green);
+      color: var(--black) !important;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 64px 32px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em { color: var(--green); font-style: normal; }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── FEED ── */
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 32px 16px;
+    }
+
+    .feed-header h2 {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .feed-count {
+      font-size: 11px;
+      color: var(--green);
+    }
+
+    .feed { padding: 0 32px 80px; max-width: 900px; margin: 0 auto; }
+
+    /* ── PROOF CARD ── */
+    .proof-card {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 20px;
+      margin-bottom: 12px;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .proof-card:hover { border-color: var(--green); }
+
+    .proof-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .proof-hash {
+      font-size: 11px;
+      color: var(--green);
+      letter-spacing: 0.05em;
+    }
+
+    .proof-status {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .proof-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .proof-meta span::before {
+      content: '// ';
+      color: var(--border);
+    }
+
+    /* ── EMPTY STATE ── */
+    .empty {
+      text-align: center;
+      padding: 80px 32px;
+      color: var(--muted);
+    }
+
+    .empty h3 { font-size: 16px; margin-bottom: 8px; color: var(--text); }
+    .empty p  { font-size: 13px; line-height: 1.6; }
+
+    /* ── SCAN LINE ── */
+    @keyframes scan {
+      0%   { transform: translateY(-100vh); }
+      100% { transform: translateY(100vh);  }
+    }
+
+    .scanline {
+      position: fixed; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,255,136,0.15), transparent);
+      animation: scan 8s linear infinite;
+      pointer-events: none; z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<nav>
+  <div class="logo">PROOF<span>LENS</span></div>
+  <div class="nav-links">
+    <a href="/index.html">Feed</a>
+    <a href="/vault.html">Vault</a>
+    <a href="/blockchain.html">Verify</a>
+    <a href="/profile.html">Profile</a>
+    <a href="/vault.html" class="nav-record">⬤ Record</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">HolyAxiom Network</div>
+  <h1>Reality, <em>Proven</em>.</h1>
+  <p>Every entry is a cryptographically signed, blockchain-timestamped proof of a real-world event. If it is not signed, it did not happen.</p>
+</div>
+
+<div class="feed-header">
+  <h2>Public Proofs</h2>
+  <div class="feed-count" id="feedCount">— proofs</div>
+</div>
+
+<div class="feed" id="feed">
+  <div class="empty">
+    <h3>No public proofs yet.</h3>
+    <p>Be the first to capture and publish a verified moment.<br>Every proof is permanent and tamper-evident.</p>
+  </div>
+</div>
+
+<script src="../backend/auth.js"></script>
+<script>
+  // Load public proofs from localStorage (blockchain integration pending deployment)
+  function loadFeed() {
+    const proofs = JSON.parse(localStorage.getItem('prooflens_public_proofs') || '[]');
+    const feed   = document.getElementById('feed');
+    const count  = document.getElementById('feedCount');
+
+    count.textContent = proofs.length + ' proof' + (proofs.length !== 1 ? 's' : '');
+
+    if (proofs.length === 0) return;
+
+    feed.innerHTML = proofs.reverse().map(p => `
+      <div class="proof-card">
+        <div class="proof-card-header">
+          <div class="proof-hash">${p.fullHash?.slice(0,42) || '—'}...</div>
+          <div class="proof-status">VERIFIED</div>
+        </div>
+        <div class="proof-meta">
+          <span>${new Date(p.captureStart).toLocaleString()}</span>
+          <span>${(p.sizeBytes / 1024 / 1024).toFixed(2)} MB</span>
+          <span>${p.deviceId?.slice(0,12) || '—'}</span>
+          <span>${p.chunkCount} chunks signed</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  loadFeed();
+</script>
+
+</body>
+</html>

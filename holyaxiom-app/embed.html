@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HolyAxiom — Proof Badge</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #080c10;
+      --surface:    #0d1520;
+      --surface2:   #111d2e;
+      --border:     #1a2d44;
+      --teal:       #00d4aa;
+      --teal-dim:   rgba(0,212,170,0.10);
+      --teal-glow:  rgba(0,212,170,0.18);
+      --red:        #f04055;
+      --red-dim:    rgba(240,64,85,0.10);
+      --gold:       #f5a623;
+      --gold-dim:   rgba(245,166,35,0.12);
+      --text:       #dde4ef;
+      --text-dim:   #7a8fa8;
+      --mono:       'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    /* ── Badge shell ─────────────────────────────────────────────────────── */
+
+    .badge {
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .badge.state-verified {
+      border-color: rgba(0,212,170,0.5);
+      box-shadow: 0 0 0 1px var(--teal-dim), 0 6px 24px rgba(0,212,170,0.06);
+    }
+
+    .badge.state-failed {
+      border-color: rgba(240,64,85,0.5);
+      box-shadow: 0 0 0 1px var(--red-dim), 0 6px 24px rgba(240,64,85,0.06);
+    }
+
+    /* ── Top status bar ──────────────────────────────────────────────────── */
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .state-verified .status-icon { background: var(--teal); color: #000; }
+    .state-failed   .status-icon { background: var(--red);  color: #fff; }
+    .state-loading  .status-icon,
+    .state-waiting  .status-icon,
+    .state-notfound .status-icon { background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim); }
+
+    .status-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .state-verified .status-label { color: var(--teal); }
+    .state-failed   .status-label { color: var(--red); }
+    .state-loading  .status-label,
+    .state-waiting  .status-label,
+    .state-notfound .status-label { color: var(--text-dim); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .brand:hover { color: var(--text); }
+    .brand-hex { color: var(--teal); font-size: 15px; line-height: 1; }
+
+    /* ── Detail chips ────────────────────────────────────────────────────── */
+
+    .details {
+      padding: 10px 13px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .chip-level {
+      color: var(--teal);
+      border-color: rgba(0,212,170,0.3);
+      background: var(--teal-dim);
+      font-weight: 700;
+    }
+
+    .chip-score-hi  { color: var(--teal); border-color: rgba(0,212,170,0.3); background: var(--teal-dim); }
+    .chip-score-mid { color: var(--gold); border-color: rgba(245,166,35,0.3); background: var(--gold-dim); }
+    .chip-score-lo  { color: var(--red);  border-color: rgba(240,64,85,0.3); background: var(--red-dim); }
+
+    /* ── Chain root row ──────────────────────────────────────────────────── */
+
+    .hash-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hash-val {
+      font-family: var(--mono);
+      font-size: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .state-verified .hash-val { color: rgba(0,212,170,0.6); }
+    .state-failed   .hash-val { color: var(--text-dim); }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dim);
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+      line-height: 1.4;
+      flex-shrink: 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .icon-btn:hover { background: var(--surface2); color: var(--text); }
+
+    /* ── Failure messages ────────────────────────────────────────────────── */
+
+    .failures {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-top: 3px;
+    }
+
+    .failure-item {
+      font-size: 10px;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ── Stele source expander ───────────────────────────────────────────── */
+
+    .stele-toggle {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 6px 13px;
+      border: none;
+      border-top: 1px solid var(--border);
+      background: none;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-family: var(--mono);
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+    .stele-toggle:hover { background: var(--surface2); color: var(--text); }
+
+    .stele-arrow {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-style: normal;
+    }
+
+    .stele-toggle.open .stele-arrow { transform: rotate(90deg); }
+
+    .stele-body {
+      display: none;
+      padding: 10px 13px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .stele-toggle.open + .stele-body { display: block; }
+
+    .stele-src {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #4db890;
+      white-space: pre;
+      overflow-x: auto;
+      max-height: 130px;
+      line-height: 1.7;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    /* ── Spinner ─────────────────────────────────────────────────────────── */
+
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,0.1);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Empty / waiting ─────────────────────────────────────────────────── */
+
+    .empty-state {
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .empty-icon { font-size: 22px; margin-bottom: 5px; }
+
+    .empty-code {
+      font-family: var(--mono);
+      font-size: 9px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      display: inline-block;
+      margin-top: 4px;
+      color: var(--teal);
+      word-break: break-all;
+    }
+
+    /* ── Scrollbars ──────────────────────────────────────────────────────── */
+
+    ::-webkit-scrollbar       { width: 3px; height: 3px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  </style>
+</head>
+<body>
+
+<div id="badge" class="badge state-loading">
+
+  <!-- Top status bar — always visible -->
+  <div class="status-bar">
+    <div class="status-left">
+      <div id="status-icon" class="status-icon">
+        <div class="spinner"></div>
+      </div>
+      <span id="status-label" class="status-label">Verifying…</span>
+    </div>
+    <a id="brand-link" class="brand" href="verify.html" target="_blank" rel="noopener">
+      <span class="brand-hex">⬡</span>
+      <span>HolyAxiom</span>
+    </a>
+  </div>
+
+  <!-- Proof details — shown when verified or failed -->
+  <div id="details" class="details" style="display:none"></div>
+
+  <!-- Empty / waiting / error states -->
+  <div id="empty-state" class="empty-state" style="display:none"></div>
+
+  <!-- Stele source expander -->
+  <button id="stele-toggle" class="stele-toggle">
+    <i class="stele-arrow">▶</i> Stele source
+  </button>
+  <div id="stele-body" class="stele-body">
+    <pre id="stele-src" class="stele-src"></pre>
+  </div>
+
+</div>
+
+<script type="module">
+
+// ── Dynamic imports so failures are non-fatal ─────────────────────────────────
+
+let verifier = null;
+let stele    = null;
+
+try {
+  const [core, steleModule] = await Promise.all([
+    import('../holyaxiom-core/index.js'),
+    import('../stele/index.js'),
+  ]);
+  verifier = core.verifier;
+  stele    = steleModule.default;
+} catch { /* running standalone — basic display only */ }
+
+// ── DOM refs ──────────────────────────────────────────────────────────────────
+
+const badge       = document.getElementById('badge');
+const statusIcon  = document.getElementById('status-icon');
+const statusLabel = document.getElementById('status-label');
+const details     = document.getElementById('details');
+const emptyState  = document.getElementById('empty-state');
+const steleToggle = document.getElementById('stele-toggle');
+const steleBody   = document.getElementById('stele-body');
+const steleSrc    = document.getElementById('stele-src');
+const brandLink   = document.getElementById('brand-link');
+
+const params    = new URLSearchParams(location.search);
+const verifyBase = new URL('verify.html', location.href).href;
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+
+async function boot() {
+  // Priority 1: inline base64-encoded proof JSON
+  const dataParam = params.get('data');
+  if (dataParam) {
+    try {
+      return await loadProof(JSON.parse(atob(dataParam)));
+    } catch {
+      return setErrorState('Could not decode ?data= parameter.');
+    }
+  }
+
+  // Priority 2: session ID → localStorage
+  const proofId = params.get('proof');
+  if (proofId) {
+    const raw = localStorage.getItem(`ha-proof-${proofId}`);
+    if (!raw) return setNotFoundState(`Session "${trunc(proofId, 16)}…" not in local vault.`);
+    try { return await loadProof(JSON.parse(raw)); }
+    catch { return setErrorState('Could not parse stored proof.'); }
+  }
+
+  // Priority 3: chain root → lookup index → full proof
+  const root = params.get('root');
+  if (root) {
+    const index = safeParseJSON(localStorage.getItem('ha-proof-index'), []);
+    const entry = index.find(e => e.chainRoot === root || e.chainRoot?.startsWith(root));
+    if (!entry) return setNotFoundState(`Chain root "${trunc(root, 16)}…" not found.`);
+    const raw = localStorage.getItem(`ha-proof-${entry.sessionId}`);
+    if (!raw)  return setNotFoundState('Proof data missing from local vault.');
+    try { return await loadProof(JSON.parse(raw)); }
+    catch { return setErrorState('Could not parse stored proof.'); }
+  }
+
+  // No params — wait for postMessage
+  setWaitingState();
+  parent.postMessage({ type: 'ha:ready' }, '*');
+}
+
+boot();
+
+// ── postMessage API ───────────────────────────────────────────────────────────
+
+window.addEventListener('message', (e) => {
+  if (e.data?.type === 'ha:load' && e.data.proof) {
+    loadProof(e.data.proof);
+  }
+});
+
+// ── Core verification logic ───────────────────────────────────────────────────
+
+async function loadProof(pkg) {
+  setLoadingState();
+
+  try {
+    const chain = pkg.chain ?? pkg.chainJSON;
+    if (!chain?.moments?.length) {
+      return setErrorState('Proof has no moment chain.');
+    }
+
+    // Run chain verifier (non-fatal)
+    let vResult = null;
+    if (verifier) {
+      try { vResult = await verifier.verifyChain(chain); } catch {}
+    }
+
+    // Generate Stele source (non-fatal)
+    let steleSource = null;
+    if (stele) {
+      try { steleSource = stele.fromProof(pkg); } catch {}
+    }
+
+    // Derive display values
+    const moments    = chain.moments;
+    const m0         = moments[0];
+    const mLast      = moments[moments.length - 1];
+    const score      = vResult?.summary?.trustScore ?? avgTrustScore(moments);
+    const passed     = vResult?.summary?.passed ?? (score >= 50);
+    const level      = inferLevel(moments);
+    const chainRoot  = pkg.chainRoot ?? pkg.summary?.chainRoot ?? '';
+    const sessionId  = pkg.sessionId ?? '';
+    const duration   = moments.length > 1
+      ? ((mLast.timestamp - m0.timestamp) / 1000).toFixed(1) + 's'
+      : (moments.length === 1 ? '< 1s' : '—');
+    const location   = firstGoodLocation(moments);
+
+    const display = {
+      passed, score, level, duration,
+      momentCount: moments.length,
+      timestamp:   fmtTimestamp(m0?.timestamp ?? Date.now()),
+      location:    location ? fmtLocation(location) : null,
+      chainRoot, sessionId, steleSource,
+      failures: collectFailures(vResult),
+    };
+
+    if (passed) setVerifiedState(display);
+    else        setFailedState(display);
+
+    // Notify parent frame
+    parent.postMessage({
+      type:      'ha:result',
+      valid:     passed,
+      score,
+      level,
+      sessionId,
+      chainRoot,
+      moments:   moments.length,
+      timestamp: m0?.timestamp,
+      location,
+    }, '*');
+
+  } catch (e) {
+    setErrorState(e.message);
+  }
+}
+
+// ── State setters ─────────────────────────────────────────────────────────────
+
+function setLoadingState() {
+  applyState('loading', '<div class="spinner"></div>', 'Verifying…');
+  details.style.display    = 'none';
+  emptyState.style.display = 'none';
+  steleToggle.style.display = 'none';
+}
+
+function setWaitingState() {
+  applyState('waiting', '⟳', 'Awaiting proof');
+  details.style.display = 'none';
+  steleToggle.style.display = 'none';
+  setEmpty(`
+    <div class="empty-icon">📋</div>
+    Send a proof via postMessage:<br>
+    <code class="empty-code">iframe.contentWindow.postMessage({type:'ha:load',proof}, '*')</code>
+  `);
+}
+
+function setNotFoundState(msg) {
+  applyState('notfound', '?', 'Not found');
+  details.style.display = 'none';
+  steleToggle.style.display = 'none';
+  setEmpty(`<div class="empty-icon">🔍</div>${esc(msg)}`);
+}
+
+function setErrorState(msg) {
+  applyState('failed', '!', 'Error');
+  details.style.display = 'none';
+  steleToggle.style.display = 'none';
+  setEmpty(`<div class="empty-icon">⚠</div><div style="color:var(--red)">${esc(msg)}</div>`);
+}
+
+function setVerifiedState(d) {
+  applyState('verified', '✓', 'Proof Verified');
+  brandLink.href = buildVerifyLink(d.sessionId, d.chainRoot);
+  emptyState.style.display = 'none';
+  renderDetails(d);
+  if (d.steleSource) {
+    steleSrc.textContent = d.steleSource.trim();
+    steleToggle.style.display = 'flex';
+    steleToggle.onclick = () => steleToggle.classList.toggle('open');
+  }
+}
+
+function setFailedState(d) {
+  applyState('failed', '✗', d.failures[0] ?? 'Verification Failed');
+  brandLink.href = buildVerifyLink(d.sessionId, d.chainRoot);
+  emptyState.style.display = 'none';
+  renderDetails(d);
+  steleToggle.style.display = 'none';
+}
+
+function applyState(name, iconHtml, labelText) {
+  badge.className        = `badge state-${name}`;
+  statusIcon.innerHTML   = iconHtml;
+  statusLabel.textContent = labelText;
+}
+
+function setEmpty(html) {
+  emptyState.innerHTML     = html;
+  emptyState.style.display = 'block';
+}
+
+// ── Detail rendering ──────────────────────────────────────────────────────────
+
+function renderDetails(d) {
+  const scoreClass = d.score >= 80 ? 'chip-score-hi' : d.score >= 50 ? 'chip-score-mid' : 'chip-score-lo';
+
+  const locChip = d.location
+    ? `<span class="chip">📍 ${esc(d.location)}</span>`
+    : '';
+
+  const failuresHtml = (!d.passed && d.failures.length > 0)
+    ? `<div class="failures">${d.failures.map(f => `<div class="failure-item">✗ ${esc(f)}</div>`).join('')}</div>`
+    : '';
+
+  const shortRoot = d.chainRoot.length > 40
+    ? d.chainRoot.slice(0, 40) + '…'
+    : (d.chainRoot || '—');
+
+  details.innerHTML = `
+    <div class="chips">
+      <span class="chip chip-level">⬡ ${esc(d.level)}</span>
+      <span class="chip">🕐 ${esc(d.timestamp)}</span>
+      ${locChip}
+    </div>
+    <div class="chips">
+      <span class="chip">${d.momentCount} moment${d.momentCount !== 1 ? 's' : ''}</span>
+      <span class="chip">${esc(d.duration)}</span>
+      <span class="chip ${scoreClass}">${d.score}/100</span>
+    </div>
+    <div class="hash-row">
+      <span class="hash-val" title="${esc(d.chainRoot)}">${esc(shortRoot)}</span>
+      ${d.chainRoot ? `<button class="icon-btn" id="copy-btn" title="Copy chain root">⧉</button>` : ''}
+      <a class="icon-btn" href="${escAttr(buildVerifyLink(d.sessionId, d.chainRoot))}"
+         target="_blank" rel="noopener" title="Open full verifier">↗</a>
+    </div>
+    ${failuresHtml}
+  `;
+
+  details.style.display = 'flex';
+
+  const copyBtn = document.getElementById('copy-btn');
+  if (copyBtn && d.chainRoot) {
+    copyBtn.onclick = () => {
+      navigator.clipboard.writeText(d.chainRoot).then(() => {
+        copyBtn.textContent = '✓';
+        setTimeout(() => { copyBtn.textContent = '⧉'; }, 1400);
+      }).catch(() => {});
+    };
+  }
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function buildVerifyLink(sessionId, chainRoot) {
+  if (sessionId) return `${verifyBase}#${encodeURIComponent(sessionId)}`;
+  if (chainRoot) return `${verifyBase}?root=${encodeURIComponent(chainRoot)}`;
+  return verifyBase;
+}
+
+function avgTrustScore(moments) {
+  if (!moments?.length) return 0;
+  return Math.round(moments.reduce((s, m) => s + (m.trustScore ?? 0), 0) / moments.length);
+}
+
+function inferLevel(moments) {
+  if (!moments?.length) return 'L0';
+  if (moments.some(m => m.timeSource === 'csac'))           return 'L2';
+  if (moments.some(m => m.signature?.keyId?.startsWith('ha-chip-'))) return 'L1';
+  return 'L0';
+}
+
+function firstGoodLocation(moments) {
+  return moments.find(m => m.location && m.location.accuracy_m < 9000)?.location ?? null;
+}
+
+function collectFailures(vResult) {
+  if (!vResult) return [];
+  const out = [];
+  if (!vResult.cryptographic?.passed) out.push('Hash chain integrity failed');
+  if (!vResult.physical?.passed)      out.push('Physical data implausible');
+  if (!vResult.temporal?.passed)      out.push('Timestamp inconsistency detected');
+  return out;
+}
+
+function fmtTimestamp(ts) {
+  const d   = new Date(ts);
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} `
+       + `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} UTC`;
+}
+
+function fmtLocation(loc) {
+  const latDir = loc.lat >= 0 ? 'N' : 'S';
+  const lonDir = loc.lon >= 0 ? 'E' : 'W';
+  return `${Math.abs(loc.lat).toFixed(4)}°${latDir} ${Math.abs(loc.lon).toFixed(4)}°${lonDir}`;
+}
+
+function trunc(s, n) { return String(s ?? '').slice(0, n); }
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escAttr(s) {
+  return String(s ?? '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function safeParseJSON(s, fallback) {
+  try { return JSON.parse(s); } catch { return fallback; }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofLens — Challenge</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:#000; --card:#111; --border:#1f1f1f; --green:#00ff88;
+      --red:#ff4444; --yellow:#ffcc00; --muted:#555; --text:#e8e8e8;
+      --mono:'JetBrains Mono',monospace;
+    }
+    body { background:var(--black); color:var(--text); font-family:var(--mono); min-height:100vh; }
+
+    nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px;
+          border-bottom:1px solid var(--border); background:rgba(0,0,0,0.95); position:sticky; top:0; z-index:100; }
+    .logo { font-size:18px; font-weight:700; letter-spacing:0.1em; color:var(--green); }
+    .logo span { color:var(--text); }
+    nav a { color:var(--muted); text-decoration:none; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+    nav a:hover { color:var(--green); }
+    .nav-links { display:flex; gap:28px; align-items:center; }
+
+    .main { max-width:900px; margin:0 auto; padding:40px 32px; }
+
+    /* Page header */
+    .page-header { margin-bottom:40px; }
+    .page-header h1 { font-size:24px; font-weight:700; color:var(--green); margin-bottom:8px; }
+    .page-header p  { font-size:12px; color:var(--muted); line-height:1.7; max-width:600px; }
+
+    /* Tabs */
+    .tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    .tab { padding:12px 24px; font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+           cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; transition:all 0.2s; }
+    .tab.active { color:var(--green); border-bottom-color:var(--green); }
+    .tab:hover { color:var(--text); }
+
+    /* Panel */
+    .panel { display:none; }
+    .panel.active { display:block; }
+
+    /* Input */
+    .field { margin-bottom:20px; }
+    .field label { display:block; font-size:10px; letter-spacing:0.2em; text-transform:uppercase;
+                   color:var(--muted); margin-bottom:6px; }
+    .field input, .field textarea, .field select {
+      width:100%; padding:12px 16px; background:var(--card); border:1px solid var(--border);
+      color:var(--text); font-family:var(--mono); font-size:12px; outline:none; resize:vertical;
+      transition:border-color 0.2s;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color:var(--green); }
+    .field textarea { min-height:100px; }
+
+    /* Buttons */
+    .btn { padding:12px 24px; border:1px solid; background:transparent; cursor:pointer;
+           font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+           transition:all 0.2s; }
+    .btn-green  { border-color:var(--green);  color:var(--green);  }
+    .btn-green:hover  { background:var(--green);  color:var(--black); }
+    .btn-red    { border-color:var(--red);    color:var(--red);    }
+    .btn-red:hover    { background:var(--red);    color:var(--black); }
+    .btn-muted  { border-color:var(--muted);  color:var(--muted);  }
+    .btn-muted:hover  { border-color:var(--text); color:var(--text); }
+    .btn:disabled { opacity:0.4; cursor:not-allowed; }
+
+    /* Info box */
+    .info-box { background:var(--card); border:1px solid var(--border); padding:20px; margin-bottom:24px; }
+    .info-box.green { border-color:var(--green); }
+    .info-box.red   { border-color:var(--red);   }
+    .info-box.yellow{ border-color:var(--yellow); }
+    .info-label { font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .info-value { font-size:13px; color:var(--text); }
+
+    /* Challenge list */
+    .challenge-list { display:flex; flex-direction:column; gap:16px; }
+    .challenge-card {
+      border:1px solid var(--border); background:var(--card); padding:24px;
+      position:relative;
+    }
+    .challenge-card::before {
+      content: attr(data-status);
+      position:absolute; top:-1px; right:24px;
+      font-size:9px; font-weight:700; letter-spacing:0.2em; padding:2px 10px;
+    }
+    .challenge-card[data-status="OPEN"]::before      { background:var(--yellow); color:var(--black); }
+    .challenge-card[data-status="RESOLVED"]::before  { background:var(--green);  color:var(--black); }
+    .challenge-card[data-status="REJECTED"]::before  { background:var(--red);    color:var(--black); }
+
+    .challenge-hash { font-size:11px; color:var(--green); word-break:break-all; margin-bottom:12px; }
+    .challenge-meta { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+    .challenge-field { }
+    .cf-label { font-size:9px; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; }
+    .cf-value { font-size:11px; color:var(--text); margin-top:2px; }
+
+    .reason-text { font-size:12px; color:var(--muted); line-height:1.6; border-left:2px solid var(--border);
+                   padding-left:12px; margin-top:12px; font-style:italic; }
+
+    /* Bond amount warning */
+    .bond-warning { background:rgba(255,204,0,0.05); border:1px solid var(--yellow); padding:16px;
+                    margin-bottom:24px; font-size:11px; color:var(--yellow); line-height:1.6; }
+
+    /* Status bar */
+    .status-bar { font-size:11px; color:var(--muted); padding:12px 0; min-height:32px; }
+    .status-bar.success { color:var(--green); }
+    .status-bar.error   { color:var(--red); }
+
+    /* Timer */
+    .timer { display:inline-block; font-size:11px; color:var(--yellow); }
+
+    /* Empty */
+    .empty { text-align:center; padding:64px 32px; color:var(--muted); font-size:12px; }
+
+    /* Section header */
+    .section-title { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);
+                     margin-bottom:16px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    @media (max-width:600px) { .grid2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PROOF<span>LENS</span></div>
+  <div class="nav-links">
+    <a href="/index.html">Feed</a>
+    <a href="/vault.html">Vault</a>
+    <a href="/blockchain.html">Verify</a>
+    <a href="/challenge.html" style="color:var(--green)">Challenge</a>
+    <a href="/profile.html">Profile</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <div class="page-header">
+    <h1>Truth Mining Tribunal</h1>
+    <p>
+      Anyone can challenge a released proof by posting a bond. If the challenge succeeds,
+      the bond is returned plus a reward from the submitter's stake. If the challenge fails,
+      the bond is forfeited to the original submitter. Disputes are resolved by on-chain
+      governance after a 7-day review window.
+    </p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('submit')">Submit Challenge</div>
+    <div class="tab" onclick="switchTab('lookup')">Lookup Proof</div>
+    <div class="tab" onclick="switchTab('active')">Active Challenges</div>
+    <div class="tab" onclick="switchTab('resolve')">Resolve</div>
+  </div>
+
+  <!-- ── Panel: Submit Challenge ── -->
+  <div id="panel-submit" class="panel active">
+
+    <div class="bond-warning">
+      ⚠ CHALLENGE BOND: 0.01 ETH — This amount is locked until the challenge is resolved.
+      If your challenge is rejected (the proof is valid), your bond is forfeited.
+      Only challenge if you have strong evidence of tampering or fraud.
+    </div>
+
+    <div class="field">
+      <label>Proof Hash to Challenge</label>
+      <input type="text" id="challengeHash" placeholder="0x..." />
+    </div>
+
+    <div class="field">
+      <label>Challenge Reason</label>
+      <select id="challengeReason">
+        <option value="">Select reason...</option>
+        <option value="SYNTHETIC_CONTENT">Synthetic / AI-generated content presented as real</option>
+        <option value="WRONG_TIMESTAMP">Timestamp does not match actual event time</option>
+        <option value="WRONG_LOCATION">GPS location is fabricated or impossible</option>
+        <option value="SCREEN_RECORDING">Screen recording submitted as original capture</option>
+        <option value="CHAIN_BROKEN">Hash chain integrity violated</option>
+        <option value="IDENTITY_FRAUD">Device identity spoofed or stolen</option>
+        <option value="OTHER">Other (explain in details)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Evidence & Details</label>
+      <textarea id="challengeDetails" placeholder="Describe your evidence. Include timestamps, alternative sources, technical analysis, or anything that demonstrates this proof is fraudulent. The more specific, the stronger your challenge."></textarea>
+    </div>
+
+    <div class="field">
+      <label>Your Evidence Hash (optional)</label>
+      <input type="text" id="evidenceHash" placeholder="Hash of your counter-evidence file (IPFS CID or 0x...)" />
+    </div>
+
+    <div id="lookupResult" style="display:none;margin-bottom:24px;"></div>
+
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <button class="btn btn-muted" onclick="lookupProof()">Lookup Proof First</button>
+      <button class="btn btn-red" id="submitChallengeBtn" onclick="submitChallenge()">Submit Challenge + Bond 0.01 ETH</button>
+    </div>
+
+    <div class="status-bar" id="submitStatus"></div>
+  </div>
+
+  <!-- ── Panel: Lookup ── -->
+  <div id="panel-lookup" class="panel">
+    <div class="field">
+      <label>Proof Hash</label>
+      <input type="text" id="lookupHash" placeholder="0x..." />
+    </div>
+    <button class="btn btn-green" onclick="doLookup()">Look Up</button>
+    <div class="status-bar" id="lookupStatus"></div>
+    <div id="lookupDetail" style="margin-top:24px;"></div>
+  </div>
+
+  <!-- ── Panel: Active Challenges ── -->
+  <div id="panel-active" class="panel">
+    <div class="section-title">Active Challenges on Base Network</div>
+    <div id="activeList">
+      <div class="empty">Connect wallet to see active challenges</div>
+    </div>
+    <button class="btn btn-muted" style="margin-top:24px;" onclick="loadActiveChallenges()">Refresh</button>
+  </div>
+
+  <!-- ── Panel: Resolve ── -->
+  <div id="panel-resolve" class="panel">
+    <div style="margin-bottom:24px;">
+      <div class="section-title">Resolve a Challenge</div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;">
+        If you are the original submitter of a challenged proof, you can resolve the challenge
+        within the 7-day window by providing counter-evidence. After the window, governance
+        resolution applies automatically.
+      </p>
+    </div>
+
+    <div class="field">
+      <label>Proof Hash Under Challenge</label>
+      <input type="text" id="resolveHash" placeholder="0x..." />
+    </div>
+
+    <div class="field">
+      <label>Resolution</label>
+      <select id="resolutionVerdict">
+        <option value="true">Challenge is VALID — submitter concedes</option>
+        <option value="false">Challenge is INVALID — submitter defends</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Response Evidence Hash</label>
+      <input type="text" id="responseHash" placeholder="IPFS CID or 0x hash of your counter-evidence" />
+    </div>
+
+    <button class="btn btn-green" onclick="resolveChallenge()">Submit Resolution</button>
+    <div class="status-bar" id="resolveStatus"></div>
+  </div>
+
+</div>
+
+<script src="../backend/auth.js"></script>
+<script src="../backend/blockchain.js"></script>
+<script>
+  // ─── Tab management ─────────────────────────────────────────────────────
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      const names = ['submit','lookup','active','resolve'];
+      t.classList.toggle('active', names[i] === name);
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    if (name === 'active') loadActiveChallenges();
+  }
+
+  // ─── Lookup proof ─────────────────────────────────────────────────────
+
+  async function lookupProof() {
+    const hash = document.getElementById('challengeHash').value.trim();
+    if (!hash) { setStatus('submitStatus', 'Enter a proof hash first', 'error'); return; }
+    setStatus('submitStatus', 'Looking up proof...', '');
+
+    const result = await doLookupByHash(hash);
+    if (result) {
+      document.getElementById('lookupResult').style.display = 'block';
+      document.getElementById('lookupResult').innerHTML = renderProofCard(result, hash);
+      setStatus('submitStatus', 'Proof found — review before challenging', 'success');
+    }
+  }
+
+  async function doLookup() {
+    const hash = document.getElementById('lookupHash').value.trim();
+    if (!hash) { setStatus('lookupStatus', 'Enter a hash', 'error'); return; }
+    setStatus('lookupStatus', 'Searching...', '');
+
+    const result = await doLookupByHash(hash);
+    if (result) {
+      document.getElementById('lookupDetail').innerHTML = renderProofCard(result, hash);
+      setStatus('lookupStatus', 'Found on-chain', 'success');
+    }
+  }
+
+  async function doLookupByHash(hash) {
+    // Try local vault first
+    const localProofs = JSON.parse(localStorage.getItem('prooflens_public_proofs') || '[]');
+    const localMatch  = localProofs.find(p => p.fullHash === hash || p.rootHash === hash);
+
+    if (localMatch) return { source: 'local', proof: localMatch };
+
+    // Try blockchain
+    try {
+      await blockchain.connect();
+      const onChain = await blockchain.verifyProof(hash);
+      if (onChain && onChain.exists) return { source: 'chain', proof: onChain };
+    } catch(e) {
+      console.warn('Chain lookup failed:', e.message);
+    }
+
+    setStatus('submitStatus', 'Proof not found in local vault or on-chain', 'error');
+    return null;
+  }
+
+  function renderProofCard(result, hash) {
+    const p = result.proof;
+    const src = result.source === 'local' ? '📱 Local Vault' : '⛓ On-Chain';
+    return `
+      <div class="info-box green">
+        <div class="info-label">Proof Found — ${src}</div>
+        <div style="margin-bottom:12px">
+          <div class="cf-label">Hash</div>
+          <div style="font-size:11px;color:var(--green);word-break:break-all">${hash}</div>
+        </div>
+        <div class="challenge-meta">
+          <div><div class="cf-label">Session</div><div class="cf-value">${p.sessionId || p.session || '—'}</div></div>
+          <div><div class="cf-label">Chunks</div><div class="cf-value">${p.chunks?.length || p.chunkCount || '—'}</div></div>
+          <div><div class="cf-label">Duration</div><div class="cf-value">${p.durationMs ? (p.durationMs/1000).toFixed(1) + 's' : '—'}</div></div>
+          <div><div class="cf-label">Device</div><div class="cf-value">${p.deviceId?.slice(0,20) || '—'}...</div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // ─── Submit challenge ──────────────────────────────────────────────────
+
+  async function submitChallenge() {
+    const hash    = document.getElementById('challengeHash').value.trim();
+    const reason  = document.getElementById('challengeReason').value;
+    const details = document.getElementById('challengeDetails').value.trim();
+
+    if (!hash)    { setStatus('submitStatus', 'Enter proof hash', 'error'); return; }
+    if (!reason)  { setStatus('submitStatus', 'Select a reason', 'error'); return; }
+    if (!details) { setStatus('submitStatus', 'Provide evidence details', 'error'); return; }
+
+    setStatus('submitStatus', 'Connecting wallet...', '');
+
+    try {
+      await blockchain.connect();
+    } catch(e) {
+      setStatus('submitStatus', 'Wallet connect failed: ' + e.message, 'error');
+      return;
+    }
+
+    setStatus('submitStatus', 'Submitting challenge + 0.01 ETH bond...', '');
+
+    try {
+      const evidenceHash = document.getElementById('evidenceHash').value.trim() || '0x0000000000000000000000000000000000000000000000000000000000000000';
+      const txHash = await blockchain.challengeProof(hash, reason, details, evidenceHash);
+
+      setStatus('submitStatus', '✓ Challenge submitted — tx: ' + txHash.slice(0,20) + '...', 'success');
+
+      // Save locally
+      const challenges = JSON.parse(localStorage.getItem('prooflens_challenges') || '[]');
+      challenges.unshift({ hash, reason, details, txHash, submittedAt: Date.now(), status: 'OPEN' });
+      localStorage.setItem('prooflens_challenges', JSON.stringify(challenges));
+
+    } catch(e) {
+      setStatus('submitStatus', 'Challenge failed: ' + e.message, 'error');
+    }
+  }
+
+  // ─── Active challenges ─────────────────────────────────────────────────
+
+  async function loadActiveChallenges() {
+    const container = document.getElementById('activeList');
+    container.innerHTML = '<div class="empty">Loading...</div>';
+
+    // Load from localStorage (local challenges)
+    const challenges = JSON.parse(localStorage.getItem('prooflens_challenges') || '[]');
+
+    if (challenges.length === 0) {
+      container.innerHTML = '<div class="empty">No active challenges in local storage. Connect wallet to query chain.</div>';
+      return;
+    }
+
+    container.innerHTML = challenges.map(c => {
+      const age  = Math.floor((Date.now() - c.submittedAt) / 86400000);
+      const ttl  = Math.max(0, 7 - age);
+      return `
+        <div class="challenge-card" data-status="${c.status}">
+          <div class="challenge-hash">${c.hash}</div>
+          <div class="challenge-meta">
+            <div class="challenge-field">
+              <div class="cf-label">Reason</div>
+              <div class="cf-value">${c.reason}</div>
+            </div>
+            <div class="challenge-field">
+              <div class="cf-label">Time Remaining</div>
+              <div class="cf-value"><span class="timer">${ttl}d left</span></div>
+            </div>
+            <div class="challenge-field">
+              <div class="cf-label">Submitted</div>
+              <div class="cf-value">${new Date(c.submittedAt).toLocaleDateString()}</div>
+            </div>
+            <div class="challenge-field">
+              <div class="cf-label">Status</div>
+              <div class="cf-value">${c.status}</div>
+            </div>
+          </div>
+          <div class="reason-text">${c.details}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ─── Resolve challenge ────────────────────────────────────────────────
+
+  async function resolveChallenge() {
+    const hash    = document.getElementById('resolveHash').value.trim();
+    const valid   = document.getElementById('resolutionVerdict').value === 'true';
+    const evHash  = document.getElementById('responseHash').value.trim();
+
+    if (!hash) { setStatus('resolveStatus', 'Enter the proof hash', 'error'); return; }
+
+    setStatus('resolveStatus', 'Connecting...', '');
+
+    try {
+      await blockchain.connect();
+      const tx = await blockchain.resolveChallenge(hash, valid, evHash);
+      setStatus('resolveStatus', '✓ Resolution submitted — tx: ' + tx.slice(0,20) + '...', 'success');
+    } catch(e) {
+      setStatus('resolveStatus', 'Failed: ' + e.message, 'error');
+    }
+  }
+
+  // ─── Utility ─────────────────────────────────────────────────────────
+
+  function setStatus(id, msg, type) {
+    const el = document.getElementById(id);
+    el.textContent    = msg;
+    el.className      = 'status-bar' + (type ? ' ' + type : '');
+  }
+</script>
+</body>
+</html>

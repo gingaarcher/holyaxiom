@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofLens — Dev Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black:#000; --card:#111; --border:#1f1f1f; --green:#00ff88; --muted:#555; --text:#e8e8e8; --mono:'JetBrains Mono',monospace; }
+    body { background:var(--black); color:var(--text); font-family:var(--mono); min-height:100vh; }
+
+    nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.95); }
+    .logo { font-size:18px; font-weight:700; letter-spacing:0.1em; color:var(--green); }
+    .logo span { color:var(--text); }
+    .dev-badge { font-size:10px; letter-spacing:0.2em; color:var(--green); border:1px solid var(--green); padding:3px 8px; }
+
+    .main { max-width:1100px; margin:0 auto; padding:40px 32px; }
+
+    h1 { font-size:22px; font-weight:700; margin-bottom:4px; }
+    .sub { font-size:12px; color:var(--muted); margin-bottom:40px; }
+
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:40px; }
+
+    .stat-card { border:1px solid var(--border); background:var(--card); padding:24px 20px; }
+    .stat-label { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .stat-value { font-size:36px; font-weight:700; color:var(--green); }
+
+    .section-title { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:32px; }
+    th { text-align:left; padding:8px 12px; font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); }
+    td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text); }
+    tr:hover td { background:rgba(0,255,136,0.03); }
+
+    .toggle { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border:1px solid var(--border); background:var(--card); margin-bottom:8px; }
+    .toggle-label { font-size:12px; }
+    .toggle-switch {
+      width:40px; height:20px; background:var(--border); border:none;
+      cursor:pointer; position:relative; transition:background 0.2s;
+    }
+    .toggle-switch.on { background:var(--green); }
+    .toggle-switch::after { content:''; position:absolute; top:2px; left:2px; width:16px; height:16px; background:var(--black); transition:left 0.2s; }
+    .toggle-switch.on::after { left:22px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PROOF<span>LENS</span></div>
+  <div class="dev-badge">DEV DASHBOARD</div>
+</nav>
+
+<div class="main">
+  <h1>System Dashboard</h1>
+  <div class="sub" id="devEmail">Loading...</div>
+
+  <!-- Stats -->
+  <div class="grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value" id="statUsers">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Proofs (local)</div>
+      <div class="stat-value" id="statProofs">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Public Proofs</div>
+      <div class="stat-value" id="statPublic">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Chain Status</div>
+      <div class="stat-value" style="font-size:16px;padding-top:8px;color:var(--muted)">PENDING</div>
+    </div>
+  </div>
+
+  <!-- Signups -->
+  <div class="section-title">Recent Signups</div>
+  <table>
+    <thead><tr><th>Email</th><th>Joined</th></tr></thead>
+    <tbody id="signupTable"></tbody>
+  </table>
+
+  <!-- Toggles -->
+  <div class="section-title">System Toggles</div>
+  <div class="toggle">
+    <span class="toggle-label">Public feed enabled</span>
+    <button class="toggle-switch on" onclick="this.classList.toggle('on')"></button>
+  </div>
+  <div class="toggle">
+    <span class="toggle-label">Blockchain submission enabled</span>
+    <button class="toggle-switch" onclick="this.classList.toggle('on')"></button>
+  </div>
+  <div class="toggle">
+    <span class="toggle-label">New signups enabled</span>
+    <button class="toggle-switch on" onclick="this.classList.toggle('on')"></button>
+  </div>
+</div>
+
+<script src="../backend/auth.js"></script>
+<script>
+  ProofLensAuth.requireDev();
+
+  const user = ProofLensAuth.getUser();
+  document.getElementById('devEmail').textContent = 'Logged in as: ' + user.email;
+
+  function loadDashboard() {
+    const analytics = ProofLensAuth.getAnalytics();
+    const vaultIdx  = JSON.parse(localStorage.getItem('prooflens_vault_index') || '[]');
+    const public_   = JSON.parse(localStorage.getItem('prooflens_public_proofs') || '[]');
+
+    document.getElementById('statUsers').textContent  = analytics.totalUsers;
+    document.getElementById('statProofs').textContent = vaultIdx.length;
+    document.getElementById('statPublic').textContent = public_.length;
+
+    const tbody = document.getElementById('signupTable');
+    if (analytics.signups.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="2" style="color:var(--muted)">No signups yet.</td></tr>';
+    } else {
+      tbody.innerHTML = analytics.signups.slice().reverse().map(s => `
+        <tr>
+          <td>${s.email}</td>
+          <td>${new Date(s.joinedAt).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  loadDashboard();
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Docs — HolyAxiom</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/docs.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="landing.html"><span class="logo-mark">⬡</span> HolyAxiom</a>
+    <ul class="nav-links">
+      <li><a href="language.html">Stele Language</a></li>
+      <li><a href="hardware.html">Hardware</a></li>
+      <li><a href="docs.html" class="nav-active">Docs</a></li>
+      <li><a href="index.html" class="nav-cta">Open ProofLens →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="docs-layout">
+
+  <!-- Sidebar -->
+  <aside class="docs-sidebar">
+    <nav class="docs-nav">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Getting Started</div>
+        <a href="#overview" class="docs-nav-item active">Overview</a>
+        <a href="#quickstart" class="docs-nav-item">Quickstart</a>
+        <a href="#moment" class="docs-nav-item">The Moment</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Stele Language</div>
+        <a href="#stele-intro" class="docs-nav-item">Introduction</a>
+        <a href="#stele-grammar" class="docs-nav-item">Grammar</a>
+        <a href="#stele-typesystem" class="docs-nav-item">Type System</a>
+        <a href="#stele-compiler" class="docs-nav-item">Compiler</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Core Library</div>
+        <a href="#holyaxiom-session" class="docs-nav-item">HolyAxiomSession</a>
+        <a href="#proof-package" class="docs-nav-item">ProofPackage</a>
+        <a href="#verifier" class="docs-nav-item">Verifier</a>
+        <a href="#hardware-api" class="docs-nav-item">Hardware API</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">ha-chip</div>
+        <a href="#chip-overview" class="docs-nav-item">Overview</a>
+        <a href="#entropy-pool" class="docs-nav-item">EntropyPool</a>
+        <a href="#ai-attestor" class="docs-nav-item">AIAttestor</a>
+        <a href="#proof-sealer" class="docs-nav-item">ProofSealer</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Content -->
+  <main class="docs-content">
+
+    <section class="doc-section" id="overview">
+      <h1>HolyAxiom Documentation</h1>
+      <p class="doc-lead">
+        HolyAxiom is a system for creating cryptographic proofs of physical reality.
+        A <em>Moment</em> is a sensor snapshot — time, location, media — sealed with
+        a hardware-attested signature and anchored on-chain.
+      </p>
+
+      <div class="doc-callout doc-callout--info">
+        <strong>Current status:</strong> L0 (software-only) is fully implemented and running.
+        L1 hardware integration (ATECC608B) is in progress. The Stele language compiler is
+        live and generates Solidity from proof claims.
+      </div>
+
+      <h2>Architecture</h2>
+      <pre class="doc-code">Sensors (GPS, IMU, Camera, Audio, Clock)
+  ↓
+ha-chip (trust boundary — raw sensor data never leaves)
+  ├── EntropyPool (256-byte XOR rolling pool)
+  ├── SensorBus   (5 entropy streams)
+  ├── AIAttestor  (7 anomaly detectors)
+  └── ProofSealer (ECDSA P-256, IndexedDB key)
+  ↓
+HolyAxiomSession → MomentChain → ProofPackage
+  ↓
+Stele DSL → TypeChecker → Interpreter → Compiler
+  ↓
+Solidity require() → Base blockchain</pre>
+
+      <h2>Key concepts</h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <tr><th>Concept</th><th>Description</th></tr>
+          <tr><td><strong>Moment</strong></td><td>A single sealed sensor snapshot — timestamp, location, entropy, media chunk hash, signature</td></tr>
+          <tr><td><strong>MomentChain</strong></td><td>Sequence of Moments with Merkle tree linking; segment roots go on-chain every 30 Moments</td></tr>
+          <tr><td><strong>ProofPackage</strong></td><td>Sealed session result — the chain, summary, device key, recording hash</td></tr>
+          <tr><td><strong>Stele</strong></td><td>Formal language for expressing claims; type system enforces hardware level requirements</td></tr>
+          <tr><td><strong>Hardware Level</strong></td><td>L0 (browser), L1 (chip), L2 (atomic clock), L3 (sovereign PCB)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="doc-section" id="quickstart">
+      <h2>Quickstart</h2>
+
+      <h3>1. Run ProofLens in browser</h3>
+      <pre class="doc-code">cd /Users/jc/Documents/ProofLens
+npm run ha        # serves holyaxiom-app on port 4000</pre>
+
+      <p>Open <code>http://localhost:4000</code> — hit Record, let it run for 10+ seconds, stop. A ProofPackage is saved to localStorage.</p>
+
+      <h3>2. Use the Stele playground</h3>
+      <pre class="doc-code">http://localhost:4000/language.html</pre>
+      <p>Write a Stele proof, hit ▶ Run. TypeCheck, Interpret against a demo ProofPackage, and compile to Solidity — all in the browser.</p>
+
+      <h3>3. Run the JavaScript API</h3>
+      <pre class="doc-code">import { stele } from './stele/index.js';
+
+const source = `
+  proof Session("demo") {
+    requires L1
+    at Time(1716422400000 ± 200ms) from Clock("system-clock")
+    at Place(37.7749°N, 122.4194°W ± 50m) from GPS("gps-api")
+    attested Score(85) by Chip("ha-chip-v1") level L1
+  }
+`;
+
+// Run against a real ProofPackage
+const result = stele.run(source, proofPackage);
+console.log(result.valid);   // true/false
+console.log(result.score);   // 0-100
+console.log(result.passed);  // ClaimResult[]
+
+// Compile to Solidity
+import { proofToSolidity } from './stele/index.js';
+const { solidity } = proofToSolidity(proofPackage);
+console.log(solidity);       // Solidity source</pre>
+    </section>
+
+    <section class="doc-section" id="moment">
+      <h2>The Moment — Properties A–E</h2>
+      <p>Every Moment satisfies five cryptographic properties:</p>
+      <div class="doc-props">
+        <div class="doc-prop">
+          <div class="doc-prop-label">A — Authorship</div>
+          <p>Signed by a specific key bound to a specific device. The device's public key is included in the bundle.</p>
+        </div>
+        <div class="doc-prop">
+          <div class="doc-prop-label">B — Binding</div>
+          <p>Media hash and sensor readings are included in the signed payload — they cannot be swapped post-signing.</p>
+        </div>
+        <div class="doc-prop">
+          <div class="doc-prop-label">C — Chronology</div>
+          <p>Each Moment includes a timestamp from a declared source. MomentChain verifies timestamps are monotonically increasing.</p>
+        </div>
+        <div class="doc-prop">
+          <div class="doc-prop-label">D — Distribution</div>
+          <p>Merkle chain links each Moment to its predecessor. Tampering with any Moment invalidates all subsequent ones.</p>
+        </div>
+        <div class="doc-prop">
+          <div class="doc-prop-label">E — Entropy</div>
+          <p>Each Moment includes an entropy commitment — the sealed output of the entropy pool at capture time. Proves the device was live, not replaying recorded data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="stele-intro">
+      <h2>Stele — Introduction</h2>
+      <p>
+        Stele is HolyAxiom's formal language for expressing claims about physical reality.
+        Hardware level is encoded in the <em>type system</em>, not checked at runtime.
+        A proof that claims L2 but only provides L1 evidence is rejected at <em>compile time</em>.
+      </p>
+      <p>
+        The name comes from stone stelae — the ancient stone pillars used to record laws and
+        events in permanent, public form. A Stele program is the cryptographic equivalent.
+      </p>
+    </section>
+
+    <section class="doc-section" id="stele-grammar">
+      <h2>Stele Grammar</h2>
+      <pre class="doc-code">program     := proof_decl*
+
+proof_decl  := 'proof' 'Session' '(' string ')' '{' statement* '}'
+
+statement   := at_stmt
+             | captures_stmt
+             | attested_stmt
+             | requires_stmt
+
+at_stmt     := 'at' claim 'from' source
+claim       := time_claim | place_claim
+time_claim  := 'Time' '(' number '±' number 'ms' ')'
+place_claim := 'Place' '(' lat ',' lon '±' number 'm' ')'
+lat         := number '°' ('N' | 'S')
+lon         := number '°' ('E' | 'W')
+
+captures_stmt := 'captures' media 'signed' 'Device' '(' string ')'
+media         := 'Video' '(' 'hash:' string ')' | 'Audio' '(' 'hash:' string ')'
+
+attested_stmt := 'attested' 'Score' '(' number ')' 'by' 'Chip' '(' string ')' ['level' level]
+
+requires_stmt := 'requires' level
+
+source := ('Clock' | 'GPS' | 'CSAC' | 'NTP' | 'IMU') '(' string ')'
+level  := 'L0' | 'L1' | 'L2' | 'L3'</pre>
+    </section>
+
+    <section class="doc-section" id="stele-typesystem">
+      <h2>Type System</h2>
+      <p>The TypeChecker infers a minimum hardware level from the statements in the proof, then checks it against any <code>requires</code> declaration.</p>
+      <pre class="doc-code">// Each statement raises the inferred level:
+Time ± > 100ms             → L0
+Time ± ≤ 100ms             → L1  (warning if system clock)
+Time ± ≤ 1ms from CSAC    → L2
+
+Place ± ≥ 20m              → L0
+Place ± 5-20m              → L1
+Place ± &lt; 5m               → L2  (warning: RTK GPS required)
+
+Device("ha-chip-*")        → L1
+attested … level L2        → L2
+
+// RequiresStatement asserts the minimum:
+requires L1
+// → type error if inferred level < L1</pre>
+    </section>
+
+    <section class="doc-section" id="stele-compiler">
+      <h2>Stele Compiler</h2>
+      <p>The compiler generates Solidity <code>require()</code> statements from a typechecked Stele AST.</p>
+      <pre class="doc-code">import { compile, parse, typecheck } from './stele/index.js';
+
+const decls      = parse(source);
+const typeResult = typecheck(decls);
+const solidity   = compile(decls, typeResult);
+
+// Or use the shortcut:
+import { proofToSolidity } from './stele/index.js';
+const { solidity, stele, level, warnings } = proofToSolidity(proofPackage);</pre>
+
+      <p>The generated Solidity function can be dropped into any verifier contract:</p>
+      <pre class="doc-code">// Generated output:
+function verifyProof_sanFranciscoSunrise(
+    uint256 timestamp,    // unix milliseconds
+    int256  lat,          // latitude ×1e6
+    int256  lon,          // longitude ×1e6
+    uint32  accuracyM,    // GPS accuracy in metres
+    bytes32 mediaHash,    // SHA-256 of recording
+    address deviceKey,    // signer public key
+    uint8   trustScore,   // 0-100
+    uint8   hardwareLevel // 0=L0 1=L1 2=L2 3=L3
+) public pure returns (bool) {
+    require(hardwareLevel >= 1, "SteleRequires: L1 required");
+    require(timestamp >= 1716422200000 && timestamp <= 1716422600000, "SteleTime: ...");
+    require(lat >= 37724800 && lat <= 37824800 && lon >= -122469400 && lon <= -122369400, "StelePlace: ...");
+    require(trustScore >= 85, "SteleAttest: trust score below threshold");
+    return true;
+}</pre>
+    </section>
+
+    <section class="doc-section" id="holyaxiom-session">
+      <h2>HolyAxiomSession API</h2>
+      <pre class="doc-code">import { HolyAxiomSession } from './holyaxiom-core/index.js';
+
+const session = new HolyAxiomSession();
+
+// Start recording
+await session.start();  // requests camera + mic
+
+// ... recording runs, moments are created every second ...
+
+// Stop and get proof
+const pkg = await session.stop();
+// pkg: ProofPackage
+
+console.log(pkg.sessionId);       // string
+console.log(pkg.momentCount);     // number
+console.log(pkg.recordingHash);   // SHA-256 hex string
+console.log(pkg.chain);           // MomentChain
+
+// Export
+const json    = pkg.exportJSON();
+const payload = pkg.blockchainPayload();
+pkg.saveLocal();                  // saves to localStorage</pre>
+    </section>
+
+    <section class="doc-section" id="chip-overview">
+      <h2>ha-chip — Trust Boundary</h2>
+      <p>
+        The ha-chip module enforces the core security invariant:
+        <strong>raw sensor data never reaches the application CPU</strong>.
+        All entropy mixing, anomaly detection, and signing happen inside the chip boundary.
+      </p>
+      <pre class="doc-code">import { HolyAxiomChip, ChipRefusalError } from './ha-chip/chip.js';
+
+const chip = new HolyAxiomChip();
+await chip.boot('my-session-id');  // 1500ms entropy warmup
+
+try {
+  const bundle = await chip.captureBundle(mediaHash);
+  // bundle: { signature, hash, publicKeyHex, trustScore, flags, ... }
+} catch (err) {
+  if (err instanceof ChipRefusalError) {
+    console.log('Chip refused:', err.attestation.flags);
+    // SPOOFED_GPS, REPLAY_ATTACK, LOW_ENTROPY, etc.
+  }
+}
+
+// Upgrade to hardware (when ATECC608B is connected)
+chip.upgradeToHardware('atecc608b');</pre>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">⬡ HolyAxiom</span>
+    <nav class="footer-nav">
+      <a href="landing.html">Home</a><a href="language.html">Stele</a>
+      <a href="hardware.html">Hardware</a><a href="docs.html">Docs</a>
+      <a href="index.html">ProofLens</a>
+    </nav>
+    <span class="footer-copy">© 2024 HolyAxiom</span>
+  </div>
+</footer>
+
+<script>
+  // Active sidebar link on scroll
+  const sections = document.querySelectorAll('.doc-section');
+  const navItems = document.querySelectorAll('.docs-nav-item');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const target = document.querySelector(`.docs-nav-item[href="#${e.target.id}"]`);
+        if (target) target.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

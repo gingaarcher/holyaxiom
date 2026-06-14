@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
+  <meta name="description" content="HolyAxiom — Cryptographic proof of physical reality">
+  <title>HolyAxiom</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="logo">
+      <div class="logo-mark">⬡</div>
+      <div>
+        <div>HolyAxiom</div>
+        <div class="logo-sub">Proof of Physical Reality</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div id="hw-badge" class="hw-badge level-0">🔷 Software (L0)</div>
+      <button id="wallet-btn" class="btn btn-ghost" style="font-size:12px;padding:8px 14px">🔗 Connect Wallet</button>
+      <button class="btn btn-ghost" onclick="location.href='verify.html'" style="font-size:12px;padding:8px 14px">🔍 Verify</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Viewfinder -->
+    <div class="card" style="padding:0;overflow:hidden">
+      <div id="viewfinder-wrap" class="viewfinder-wrap">
+        <video id="viewfinder" autoplay muted playsinline></video>
+
+        <!-- HUD -->
+        <div class="hud">
+          <div class="hud-corner tl"></div>
+          <div class="hud-corner tr"></div>
+          <div class="hud-corner bl"></div>
+          <div class="hud-corner br"></div>
+
+          <div class="hud-status">
+            <div id="rec-dot" class="rec-dot" style="display:none"></div>
+            <span id="hud-status-text" style="color:var(--text-dim)">READY</span>
+          </div>
+
+          <div class="hud-chain">
+            <span class="chain-icon">⛓</span>
+            <span id="chain-hash" class="chain-hash">waiting for first moment…</span>
+            <span id="chain-count" class="chain-count">#0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls below viewfinder -->
+      <div class="controls">
+        <button id="record-btn" class="btn btn-record">⏺ Record</button>
+        <button id="stop-btn"   class="btn btn-ghost" disabled>⏹ Stop</button>
+      </div>
+    </div>
+
+    <!-- Trust meter -->
+    <div class="card" style="padding:16px 24px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span class="card-title" style="margin:0">Trust Level</span>
+        <span id="trust-badge" class="trust-label-badge trust-MINIMAL">MINIMAL</span>
+      </div>
+      <div class="trust-meter">
+        <div class="trust-bar-wrap">
+          <div id="trust-fill" class="trust-bar-fill" style="width:5%;background:#ef4444"></div>
+        </div>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text-muted);white-space:nowrap">0 / 100</span>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-grid" style="margin-bottom:16px">
+      <div class="stat-cell">
+        <div class="stat-label">Moments</div>
+        <div id="stat-moments" class="stat-value blue">0</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Duration</div>
+        <div id="stat-duration" class="stat-value">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">GPS Grade</div>
+        <div id="stat-gps" class="stat-value">—</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Trust Score</div>
+        <div id="stat-trust" class="stat-value red">0</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="chain">⛓ Chain</div>
+      <div class="tab" data-tab="sensors">📡 Sensors</div>
+      <div class="tab" data-tab="proof">📋 Proof</div>
+      <div class="tab" data-tab="vault">🗄 Vault</div>
+    </div>
+
+    <!-- Chain log tab -->
+    <div id="tab-chain" class="tab-panel active">
+      <div class="card" style="padding:16px">
+        <div class="card-title">Live Moment Chain</div>
+        <div id="chain-log" class="chain-log">
+          <div style="color:var(--text-muted);font-size:12px;padding:12px 0">
+            Press Record to start building the chain…
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sensors tab -->
+    <div id="tab-sensors" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Physical Sensors</div>
+        <div id="sensors">
+          <div style="color:var(--text-muted);font-size:13px;padding:12px 0">
+            Sensors activate when recording starts.
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="card-title">Entropy Sources</div>
+        <div class="sensor-row">
+          <span class="sensor-icon">🎲</span>
+          <span class="sensor-name">Web Crypto RNG</span>
+          <span class="sensor-val" style="color:var(--green)">Active</span>
+          <span class="sensor-grade A">L0</span>
+        </div>
+        <div class="sensor-row">
+          <span class="sensor-icon">📍</span>
+          <span class="sensor-name">GPS entropy</span>
+          <span class="sensor-val" style="color:var(--text-muted)">When recording</span>
+          <span class="sensor-grade B">L0</span>
+        </div>
+        <div class="sensor-row">
+          <span class="sensor-icon">📐</span>
+          <span class="sensor-name">Accelerometer</span>
+          <span class="sensor-val" style="color:var(--text-muted)">When recording</span>
+          <span class="sensor-grade B">L0</span>
+        </div>
+        <div class="sensor-row" style="opacity:0.4">
+          <span class="sensor-icon">⚛️</span>
+          <span class="sensor-name">QRNG (future)</span>
+          <span class="sensor-val">Hardware required</span>
+          <span class="sensor-grade D">L2</span>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px;padding:0;background:transparent;border:none">
+        <div data-chip-status id="chip-status-panel"></div>
+      </div>
+    </div>
+
+    <!-- Proof tab -->
+    <div id="tab-proof" class="tab-panel">
+      <div id="proof-panel" class="card" style="display:none">
+        <div class="card-title">Proof Package</div>
+
+        <div class="sensor-row">
+          <span class="sensor-icon">🔑</span>
+          <span class="sensor-name">Session ID</span>
+          <span class="sensor-val" id="proof-session-id" style="font-family:var(--mono);font-size:11px;color:var(--blue)">—</span>
+        </div>
+        <div class="sensor-row">
+          <span class="sensor-icon">⛓</span>
+          <span class="sensor-name">Chain Root</span>
+          <span class="sensor-val" id="proof-chain-root" style="font-family:var(--mono);font-size:11px;word-break:break-all;color:var(--gold)">—</span>
+        </div>
+        <div class="sensor-row">
+          <span class="sensor-icon">🔢</span>
+          <span class="sensor-name">Moments</span>
+          <span class="sensor-val" id="proof-moments" style="font-family:var(--mono)">—</span>
+        </div>
+        <div class="sensor-row">
+          <span class="sensor-icon">⏱</span>
+          <span class="sensor-name">Duration</span>
+          <span class="sensor-val" id="proof-duration" style="font-family:var(--mono)">—</span>
+        </div>
+        <div class="sensor-row">
+          <span class="sensor-icon">🔒</span>
+          <span class="sensor-name">Device Key</span>
+          <span class="sensor-val" id="proof-device-key" style="font-family:var(--mono);font-size:10px;color:var(--text-muted)">—</span>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <button id="verify-btn" class="btn btn-primary">🔍 Verify Proof</button>
+          <button id="submit-btn" class="btn btn-gold">⛓ Submit to Chain</button>
+          <button id="export-btn" class="btn btn-ghost">📥 Export JSON</button>
+        </div>
+
+        <!-- Verify result -->
+        <div id="verify-result" style="margin-top:16px;display:none"></div>
+
+        <!-- Submit payload -->
+        <div id="submit-panel" style="margin-top:16px;display:none">
+          <div class="card-title">Blockchain Payload</div>
+          <pre id="submit-payload" class="proof-hash-display" style="font-size:10px;white-space:pre-wrap;word-break:break-all"></pre>
+        </div>
+      </div>
+
+      <div id="no-proof-msg" class="card" style="color:var(--text-muted);font-size:13px">
+        Record and stop to generate a proof package.
+      </div>
+    </div>
+
+    <!-- Vault tab -->
+    <div id="tab-vault" class="tab-panel">
+      <div class="card">
+        <div class="card-title">Local Proof Vault</div>
+        <div id="vault-list">Loading…</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast stack -->
+<div class="toast-stack"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

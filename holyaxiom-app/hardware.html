@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware — HolyAxiom</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/hardware.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="landing.html"><span class="logo-mark">⬡</span> HolyAxiom</a>
+    <ul class="nav-links">
+      <li><a href="language.html">Stele Language</a></li>
+      <li><a href="hardware.html" class="nav-active">Hardware</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="index.html" class="nav-cta">Open ProofLens →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HEADER ════════════════════════════════════════════════════════════════ -->
+<section class="hw-header">
+  <div class="hw-header-inner">
+    <h1 class="hw-title">Hardware Trust Levels</h1>
+    <p class="hw-sub">
+      The strength of a cryptographic proof is bounded by the hardware that produced it.
+      HolyAxiom defines four levels — from browser-only software to sovereign
+      PCB-level attestation. All levels share the same API.
+    </p>
+  </div>
+</section>
+
+<!-- ══ LEVEL CARDS ═══════════════════════════════════════════════════════════ -->
+<section class="section" style="padding-top:0">
+  <div class="section-inner">
+
+    <!-- L0 -->
+    <div class="hw-card hw-card--l0" id="l0">
+      <div class="hw-card-header">
+        <div class="hw-level-badge hw-l0">L0</div>
+        <div class="hw-card-title-group">
+          <h2 class="hw-card-title">Software</h2>
+          <span class="level-status level-status--live">Live now</span>
+        </div>
+        <div class="hw-cost">$0 — runs in any browser</div>
+      </div>
+
+      <div class="hw-card-body">
+        <div class="hw-col">
+          <h4>What's included</h4>
+          <ul class="hw-list">
+            <li>Web Crypto API (ECDSA P-256) — non-extractable key in IndexedDB</li>
+            <li>browser.geolocation GPS (~10–50 m typical accuracy)</li>
+            <li>System clock via <code>Date.now()</code> (±1 sec drift)</li>
+            <li>AudioContext ADC entropy</li>
+            <li>Canvas PRNU optical entropy</li>
+            <li>DeviceMotion IMU entropy (mobile)</li>
+          </ul>
+
+          <h4>Stele level rules</h4>
+          <ul class="hw-list">
+            <li><code>Time ± &gt; 100ms</code> — L0 OK</li>
+            <li><code>Place ± ≥ 20m</code> — L0 OK</li>
+            <li>No chip key required</li>
+          </ul>
+        </div>
+
+        <div class="hw-col">
+          <h4>Trust characteristics</h4>
+          <div class="hw-trust-grid">
+            <div class="trust-item">
+              <span class="trust-label">Key security</span>
+              <div class="trust-bar trust-bar--50"><div class="trust-fill"></div></div>
+              <span class="trust-val">Medium</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Time accuracy</span>
+              <div class="trust-bar trust-bar--30"><div class="trust-fill"></div></div>
+              <span class="trust-val">±1s</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Location accuracy</span>
+              <div class="trust-bar trust-bar--40"><div class="trust-fill"></div></div>
+              <span class="trust-val">±20–100m</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Tamper resistance</span>
+              <div class="trust-bar trust-bar--25"><div class="trust-fill"></div></div>
+              <span class="trust-val">Software only</span>
+            </div>
+          </div>
+
+          <h4>Use cases</h4>
+          <p class="hw-usecase">News reporting, personal journaling, location check-ins, timestamped media. Good enough for social verification — not court-grade.</p>
+        </div>
+      </div>
+
+      <div class="hw-code-example">
+        <div class="hw-code-label">Stele program (L0)</div>
+        <pre class="hw-code">proof Session("my-session") {
+  at Time(1716422400000 ± 2000ms) from Clock("system-clock")
+  at Place(37.7749°N, 122.4194°W ± 100m) from GPS("gps-api")
+  attested Score(65) by Chip("browser-key-01") level L0
+}</pre>
+      </div>
+    </div>
+
+    <!-- L1 -->
+    <div class="hw-card hw-card--l1" id="l1">
+      <div class="hw-card-header">
+        <div class="hw-level-badge hw-l1">L1</div>
+        <div class="hw-card-title-group">
+          <h2 class="hw-card-title">Chip Attested</h2>
+          <span class="level-status level-status--build">Building now</span>
+        </div>
+        <div class="hw-cost">~$135 hardware stack</div>
+      </div>
+
+      <div class="hw-card-body">
+        <div class="hw-col">
+          <h4>Hardware stack</h4>
+          <div class="hw-parts-list">
+            <div class="hw-part">
+              <span class="hw-part-icon">🔒</span>
+              <div>
+                <div class="hw-part-name">ATECC608B Click Board</div>
+                <div class="hw-part-desc">Microchip secure element — hardware ECDSA P-256, non-extractable key in slot 0, true RNG. ~$30</div>
+              </div>
+            </div>
+            <div class="hw-part">
+              <span class="hw-part-icon">🖥</span>
+              <div>
+                <div class="hw-part-name">Raspberry Pi 5</div>
+                <div class="hw-part-desc">Host compute — runs ha-chip firmware. I²C/SPI to ATECC608B. ~$60</div>
+              </div>
+            </div>
+            <div class="hw-part">
+              <span class="hw-part-icon">📡</span>
+              <div>
+                <div class="hw-part-name">u-blox NEO-M9N GPS</div>
+                <div class="hw-part-desc">Concurrent GNSS, 1.5m CEP accuracy, 10Hz update rate. ~$25</div>
+              </div>
+            </div>
+            <div class="hw-part">
+              <span class="hw-part-icon">📐</span>
+              <div>
+                <div class="hw-part-name">ICM-42688-P IMU</div>
+                <div class="hw-part-desc">6-axis accel + gyro, IMU entropy source, motion anomaly detection. ~$20</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-col">
+          <h4>Trust characteristics</h4>
+          <div class="hw-trust-grid">
+            <div class="trust-item">
+              <span class="trust-label">Key security</span>
+              <div class="trust-bar trust-bar--80"><div class="trust-fill"></div></div>
+              <span class="trust-val">Hardware key</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Time accuracy</span>
+              <div class="trust-bar trust-bar--65"><div class="trust-fill"></div></div>
+              <span class="trust-val">±200ms</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Location accuracy</span>
+              <div class="trust-bar trust-bar--75"><div class="trust-fill"></div></div>
+              <span class="trust-val">±5–20m</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Tamper resistance</span>
+              <div class="trust-bar trust-bar--70"><div class="trust-fill"></div></div>
+              <span class="trust-val">Chip-level</span>
+            </div>
+          </div>
+
+          <h4>Use cases</h4>
+          <p class="hw-usecase">Insurance claims, professional reporting, evidence in civil litigation, content provenance for media organizations. Chip key proves specific device recorded the moment.</p>
+        </div>
+      </div>
+
+      <div class="hw-code-example">
+        <div class="hw-code-label">Stele program (L1)</div>
+        <pre class="hw-code">proof Session("my-session") {
+  requires L1
+
+  at Time(1716422400000 ± 200ms) from Clock("system-clock")
+  at Place(37.7749°N, 122.4194°W ± 20m) from GPS("gps-api")
+  captures Video(hash: "a3f8…64chars") signed Device("ha-chip-abc1")
+  attested Score(85) by Chip("ha-chip-v1") level L1
+}</pre>
+      </div>
+    </div>
+
+    <!-- L2 -->
+    <div class="hw-card hw-card--l2" id="l2">
+      <div class="hw-card-header">
+        <div class="hw-level-badge hw-l2">L2</div>
+        <div class="hw-card-title-group">
+          <h2 class="hw-card-title">CSAC Atomic</h2>
+          <span class="level-status level-status--plan">Planned</span>
+        </div>
+        <div class="hw-cost">~$3,000 hardware stack</div>
+      </div>
+
+      <div class="hw-card-body">
+        <div class="hw-col">
+          <h4>Hardware stack</h4>
+          <div class="hw-parts-list">
+            <div class="hw-part">
+              <span class="hw-part-icon">⚛️</span>
+              <div>
+                <div class="hw-part-name">Microsemi SA.45s CSAC</div>
+                <div class="hw-part-desc">Chip Scale Atomic Clock — ±0.03 ppb drift, 10ms warm-up. ~$2,000</div>
+              </div>
+            </div>
+            <div class="hw-part">
+              <span class="hw-part-icon">🔐</span>
+              <div>
+                <div class="hw-part-name">Infineon OPTIGA TPM SLB9670</div>
+                <div class="hw-part-desc">TCG TPM 2.0, RSA-2048 + ECC-256, hardware measured boot. ~$15</div>
+              </div>
+            </div>
+            <div class="hw-part">
+              <span class="hw-part-icon">🛰</span>
+              <div>
+                <div class="hw-part-name">u-blox ZED-F9P RTK GPS</div>
+                <div class="hw-part-desc">Survey-grade RTK GPS, 1cm accuracy with correction stream. ~$250</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hw-col">
+          <h4>Trust characteristics</h4>
+          <div class="hw-trust-grid">
+            <div class="trust-item">
+              <span class="trust-label">Key security</span>
+              <div class="trust-bar trust-bar--95"><div class="trust-fill trust-fill--blue"></div></div>
+              <span class="trust-val">TPM-backed</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Time accuracy</span>
+              <div class="trust-bar trust-bar--95"><div class="trust-fill trust-fill--blue"></div></div>
+              <span class="trust-val">±10ms atomic</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Location accuracy</span>
+              <div class="trust-bar trust-bar--98"><div class="trust-fill trust-fill--blue"></div></div>
+              <span class="trust-val">±1–5cm RTK</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Tamper resistance</span>
+              <div class="trust-bar trust-bar--90"><div class="trust-fill trust-fill--blue"></div></div>
+              <span class="trust-val">TPM measured</span>
+            </div>
+          </div>
+
+          <h4>Use cases</h4>
+          <p class="hw-usecase">Criminal evidence, regulatory compliance recording, scientific data provenance, high-stakes journalism. Sub-millisecond time proof enables synchronization with external reference signals.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- L3 -->
+    <div class="hw-card hw-card--l3" id="l3">
+      <div class="hw-card-header">
+        <div class="hw-level-badge hw-l3">L3</div>
+        <div class="hw-card-title-group">
+          <h2 class="hw-card-title">Sovereign PCB</h2>
+          <span class="level-status level-status--future">Future</span>
+        </div>
+        <div class="hw-cost">Custom hardware — TBD</div>
+      </div>
+
+      <div class="hw-card-body">
+        <div class="hw-col">
+          <h4>Concept</h4>
+          <p class="hw-usecase">
+            All sensors — clock, GPS, camera interface, audio ADC, IMU — co-located on a single
+            sovereign PCB with a secure enclave. No OS involvement. Sensor data goes directly
+            from ADC to crypto core, never touching general-purpose RAM.
+          </p>
+          <br>
+          <p class="hw-usecase">
+            A Physical Unclonable Function (PUF) derived from manufacturing variations generates
+            the device's root identity. Tamper-evident epoxy enclosure. Zeroization on breach.
+          </p>
+        </div>
+
+        <div class="hw-col">
+          <h4>Target specifications</h4>
+          <ul class="hw-list">
+            <li>PUF-derived device identity (no stored private key)</li>
+            <li>Atomic clock on-die or co-packaged</li>
+            <li>Tamper mesh + zeroization on breach</li>
+            <li>FIPS 140-3 Level 3 target</li>
+            <li>Sub-100μs signing latency</li>
+            <li>Air-gapped operation, offline proof generation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ BUYING GUIDE ══════════════════════════════════════════════════════════ -->
+<section class="section section--dark" id="buy">
+  <div class="section-inner">
+    <h2 class="section-title">Phase 1 Build List — Get to L1 for ~$135</h2>
+    <p class="section-sub">Everything you need to move from browser-only (L0) to chip-attested (L1).</p>
+
+    <div class="buy-table-wrap">
+      <table class="buy-table">
+        <thead>
+          <tr>
+            <th>Item</th><th>Part #</th><th>Where</th><th>Price</th><th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ATECC608B Click Board</td>
+            <td><code>MIKROE-4656</code></td>
+            <td><a href="https://www.mikroe.com/ecc608-click" target="_blank" rel="noopener">MikroE</a></td>
+            <td>~$30</td>
+            <td>Secure element, hardware ECDSA, non-extractable key</td>
+          </tr>
+          <tr>
+            <td>Raspberry Pi 5 (4GB)</td>
+            <td><code>SC1111</code></td>
+            <td><a href="https://www.raspberrypi.com/products/raspberry-pi-5/" target="_blank" rel="noopener">Pi Foundation</a></td>
+            <td>~$60</td>
+            <td>Host compute, I²C bus to ATECC608B</td>
+          </tr>
+          <tr>
+            <td>u-blox NEO-M9N GPS</td>
+            <td><code>NEO-M9N</code></td>
+            <td><a href="https://www.sparkfun.com" target="_blank" rel="noopener">SparkFun</a></td>
+            <td>~$25</td>
+            <td>Concurrent GNSS, 1.5m CEP, feeds GPS entropy</td>
+          </tr>
+          <tr>
+            <td>ICM-42688-P IMU</td>
+            <td><code>ICM-42688-P</code></td>
+            <td><a href="https://www.sparkfun.com" target="_blank" rel="noopener">SparkFun</a></td>
+            <td>~$20</td>
+            <td>IMU entropy, motion anomaly detection</td>
+          </tr>
+          <tr class="buy-total">
+            <td colspan="3"><strong>Total</strong></td>
+            <td><strong>~$135</strong></td>
+            <td>Full L1 stack</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="buy-skip">
+      <strong>⏭ Skip CSAC for now.</strong>
+      The Microsemi SA.45s runs ~$2,000 and is only needed for ±1ms time claims (L2).
+      Everything you're building today works at L1. Add CSAC later.
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">⬡ HolyAxiom</span>
+    <nav class="footer-nav">
+      <a href="landing.html">Home</a><a href="language.html">Stele</a>
+      <a href="hardware.html">Hardware</a><a href="docs.html">Docs</a>
+      <a href="index.html">ProofLens</a><a href="verify.html">Verify</a>
+    </nav>
+    <span class="footer-copy">© 2024 HolyAxiom</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stele Language — HolyAxiom</title>
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/language.css">
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="landing.html"><span class="logo-mark">⬡</span> HolyAxiom</a>
+    <ul class="nav-links">
+      <li><a href="language.html" class="nav-active">Stele Language</a></li>
+      <li><a href="hardware.html">Hardware</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="index.html" class="nav-cta">Open ProofLens →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HEADER ════════════════════════════════════════════════════════════════ -->
+<section class="lang-header">
+  <div class="lang-header-inner">
+    <div class="lang-eyebrow">
+      <span class="badge badge--purple">Stele v1</span>
+      <span class="badge badge--blue">Interactive Playground</span>
+    </div>
+    <h1 class="lang-title">Stele — the language of physical proof</h1>
+    <p class="lang-sub">
+      Write cryptographic claims about time, place, and media.
+      Hardware level is part of the type system.
+      Compiles directly to Solidity.
+    </p>
+  </div>
+</section>
+
+<!-- ══ PLAYGROUND ════════════════════════════════════════════════════════════ -->
+<section class="playground">
+  <div class="playground-inner">
+
+    <!-- Editor panel -->
+    <div class="panel panel--editor">
+      <div class="panel-header">
+        <span class="panel-title">📝 proof.stele</span>
+        <div class="panel-actions">
+          <button class="tool-btn" id="btn-format" title="Format">⌘F</button>
+          <button class="tool-btn" id="btn-example" title="Load example">Example</button>
+          <button class="tool-btn tool-btn--primary" id="btn-run">▶ Run</button>
+        </div>
+      </div>
+      <textarea
+        id="stele-editor"
+        class="stele-editor"
+        spellcheck="false"
+        autocorrect="off"
+        autocapitalize="off"
+        placeholder="Write a Stele proof..."
+      >// Stele proof — HolyAxiom v1
+// Hardware level is part of the type system.
+
+proof Session("san-francisco-sunrise") {
+  requires L1
+
+  at Time(1716422400000 ± 200ms) from Clock("system-clock")
+
+  at Place(37.774900°N, 122.419400°W ± 50m) from GPS("gps-api")
+
+  captures Video(hash: "a3f8d2c1e9b076542f8d1c3e2a9b4567d8f0e1c2a3b4d5e6f7089abc1def2345")
+    signed Device("ha-chip-abc1")
+
+  attested Score(87) by Chip("ha-chip-v1") level L1
+}</textarea>
+    </div>
+
+    <!-- Output panel: tabs for AST / TypeCheck / Interpret / Solidity -->
+    <div class="panel panel--output">
+      <div class="panel-header">
+        <div class="output-tabs">
+          <button class="tab active" data-tab="typecheck">TypeCheck</button>
+          <button class="tab" data-tab="interpret">Interpret</button>
+          <button class="tab" data-tab="solidity">Solidity</button>
+          <button class="tab" data-tab="ast">AST</button>
+          <button class="tab" data-tab="validate">Validate</button>
+        </div>
+        <button class="tool-btn" id="btn-copy-output" title="Copy output">Copy</button>
+      </div>
+      <div class="output-panels">
+        <div class="output-panel active" id="tab-typecheck">
+          <div class="output-placeholder">Hit ▶ Run to typecheck your proof</div>
+        </div>
+        <div class="output-panel" id="tab-interpret">
+          <div class="output-placeholder">Interpretation uses a demo ProofPackage</div>
+        </div>
+        <div class="output-panel" id="tab-solidity">
+          <div class="output-placeholder">Solidity output will appear here</div>
+        </div>
+        <div class="output-panel" id="tab-ast">
+          <div class="output-placeholder">AST will appear here</div>
+        </div>
+        <div class="output-panel" id="tab-validate">
+          <div class="output-placeholder">Cross-statement validation will appear here</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ REFERENCE ─────────────────────────────────────────────────────────────── -->
+<section class="section" id="reference">
+  <div class="section-inner">
+    <h2 class="section-title">Language Reference</h2>
+
+    <div class="ref-grid">
+
+      <!-- Grammar -->
+      <div class="ref-card">
+        <h3>Grammar</h3>
+        <pre class="ref-code">program     := proof_decl*
+proof_decl  := proof Session(string) { stmt* }
+stmt        := at_stmt
+             | captures_stmt
+             | attested_stmt
+             | requires_stmt
+
+at_stmt     := at time_claim from source
+             | at place_claim from source
+time_claim  := Time(unix_ms ± tol ms)
+place_claim := Place(lat°N|S, lon°E|W ± tol m)
+captures    := captures Video(hash:"…") signed Device("…")
+attested    := attested Score(n) by Chip("…") [level Ln]
+requires    := requires L0|L1|L2|L3</pre>
+      </div>
+
+      <!-- Hardware levels -->
+      <div class="ref-card">
+        <h3>Hardware Level Rules</h3>
+        <table class="ref-table">
+          <thead>
+            <tr><th>Claim</th><th>Infers</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Time ±&gt;100ms</code></td><td><span class="lvl-tag l0">L0</span></td><td>System clock OK</td></tr>
+            <tr><td><code>Time ±≤100ms</code></td><td><span class="lvl-tag l1">L1</span></td><td>GPS-disciplined recommended</td></tr>
+            <tr><td><code>Time ±≤1ms</code></td><td><span class="lvl-tag l2">L2</span></td><td>Requires CSAC atomic clock</td></tr>
+            <tr><td><code>Place ±≥20m</code></td><td><span class="lvl-tag l0">L0</span></td><td>Standard GPS</td></tr>
+            <tr><td><code>Place ±5–20m</code></td><td><span class="lvl-tag l1">L1</span></td><td>Chip-attested GPS</td></tr>
+            <tr><td><code>Place ±&lt;5m</code></td><td><span class="lvl-tag l2">L2</span></td><td>RTK GPS required</td></tr>
+            <tr><td><code>Device("ha-chip-*")</code></td><td><span class="lvl-tag l1">L1</span></td><td>Hardware key detected</td></tr>
+            <tr><td><code>attested … level L2</code></td><td><span class="lvl-tag l2">L2</span></td><td>Raises inferred level</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Examples -->
+      <div class="ref-card ref-card--wide">
+        <h3>Example Programs</h3>
+        <div class="example-list">
+          <button class="example-btn" data-example="minimal">Minimal L0</button>
+          <button class="example-btn" data-example="l1-chip">L1 with Chip</button>
+          <button class="example-btn" data-example="l2-atomic">L2 Atomic Clock</button>
+          <button class="example-btn" data-example="full">Full proof</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">⬡ HolyAxiom</span>
+    <nav class="footer-nav">
+      <a href="landing.html">Home</a><a href="language.html">Stele</a>
+      <a href="hardware.html">Hardware</a><a href="docs.html">Docs</a>
+      <a href="index.html">ProofLens</a><a href="verify.html">Verify</a>
+    </nav>
+    <span class="footer-copy">© 2024 HolyAxiom</span>
+  </div>
+</footer>
+
+<script type="module" src="js/language.js"></script>
+</body>
+</html>

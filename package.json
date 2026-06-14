@@ -1,0 +1,36 @@
+{
+  "name": "prooflens",
+  "version": "0.2.0",
+  "description": "ProofLens \u2014 HolyAxiom Layer. Cryptographic proof of physical reality.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve frontend -p 3000",
+    "ha": "npx serve . -p 4000 --cors",
+    "api": "node backend/api-server.js",
+    "compile": "npx hardhat compile",
+    "deploy": "npx hardhat run scripts/deploy.js --network base-testnet",
+    "deploy:mainnet": "npx hardhat run scripts/deploy.js --network base-mainnet",
+    "test": "npx hardhat test",
+    "test:stele": "node --test stele/tests/stele.test.js",
+    "test:core": "node --test holyaxiom-core/tests/core.test.js",
+    "test:all": "npm run test:stele && npm run test:core",
+    "verify": "npx hardhat verify --network base-testnet",
+    "agents": "node agent-network/run-agents.js",
+    "agents:check": "node agent-network/run-agents.js --check",
+    "agents:brief": "node agent-network/run-agents.js --brief",
+    "agents:hardware": "node agent-network/run-agents.js --agents=research-hardware",
+    "agents:code": "node agent-network/run-agents.js --agents=code-builder",
+    "agents:cycle2": "node run-agents-cycle2.js",
+    "agents:design": "node agent-network/design-agent.js",
+    "agents:full": "node agent-network/overnight-runner.js --all && node agent-network/design-agent.js"
+  },
+  "dependencies": {
+    "ethers": "^6.0.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@openzeppelin/contracts": "^4.9.3",
+    "hardhat": "^2.19.0",
+    "serve": "^14.0.0"
+  }
+}

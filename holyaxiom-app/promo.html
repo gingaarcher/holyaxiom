@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolyAxiom — Promo Reel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bebas+Neue&family=Rajdhani:wght@700&family=Share+Tech+Mono&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --red:#ff2020;
+  --teal:#00ffcc;
+  --gold:#ffd700;
+  --white:#ffffff;
+  --dark:#000000;
+}
+
+html,body{
+  width:100%;height:100%;
+  background:#000;
+  overflow:hidden;
+  font-family:'Bebas Neue',sans-serif;
+}
+
+/* ── CONTAINER ── */
+#reel{
+  width:100vw;height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+/* ── SCANLINES OVERLAY ── */
+#reel::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,transparent 2px,
+    rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px
+  );
+  pointer-events:none;z-index:9999;
+}
+
+/* ── SLIDE BASE ── */
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0s;
+}
+.slide.active{opacity:1;pointer-events:auto;}
+
+/* ── GLITCH ── */
+@keyframes glitch{
+  0%,100%{transform:translate(0)}
+  20%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}
+  40%{transform:translate(4px,-2px);filter:hue-rotate(-90deg)}
+  60%{transform:translate(-2px,4px)}
+  80%{transform:translate(2px,-4px);filter:hue-rotate(45deg)}
+}
+@keyframes glitch2{
+  0%,100%{clip-path:inset(0 0 100% 0)}
+  10%{clip-path:inset(20% 0 60% 0)}
+  20%{clip-path:inset(50% 0 30% 0)}
+  30%{clip-path:inset(10% 0 80% 0)}
+  40%{clip-path:inset(70% 0 10% 0)}
+  50%{clip-path:inset(40% 0 50% 0)}
+  100%{clip-path:inset(0 0 0 0)}
+}
+@keyframes flicker{
+  0%,100%{opacity:1}10%{opacity:0.8}20%{opacity:1}30%{opacity:0.6}
+  40%{opacity:1}50%{opacity:0.9}60%{opacity:0.7}70%{opacity:1}
+}
+@keyframes shake{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  25%{transform:translate(-6px,3px) rotate(-0.5deg)}
+  75%{transform:translate(6px,-3px) rotate(0.5deg)}
+}
+@keyframes slideInLeft{
+  from{transform:translateX(-120px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+@keyframes slideInRight{
+  from{transform:translateX(120px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+@keyframes slideInUp{
+  from{transform:translateY(80px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+@keyframes scaleIn{
+  from{transform:scale(0.3);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+@keyframes scanline{
+  0%{transform:translateY(-100%)}
+  100%{transform:translateY(100vh)}
+}
+@keyframes typing{
+  from{width:0}to{width:100%}
+}
+@keyframes blink{
+  0%,100%{opacity:1}50%{opacity:0}
+}
+@keyframes redFlash{
+  0%,100%{background:transparent}
+  50%{background:rgba(255,32,32,0.15)}
+}
+@keyframes zoomCrash{
+  0%{transform:scale(1);filter:brightness(1)}
+  50%{transform:scale(1.4);filter:brightness(3) saturate(0)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+
+/* ══ SLIDE 1 — COLD OPEN ══ */
+#s1{background:#000;}
+#s1 .big-text{
+  font-family:'Black Ops One',sans-serif;
+  font-size:clamp(60px,15vw,160px);
+  color:var(--white);
+  text-align:center;
+  line-height:0.9;
+  animation:glitch 0.3s infinite;
+  text-shadow:
+    4px 0 var(--red),
+    -4px 0 var(--teal);
+}
+#s1 .sub{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--teal);
+  font-size:clamp(12px,3vw,22px);
+  letter-spacing:0.3em;
+  margin-top:20px;
+  animation:flicker 0.5s infinite;
+}
+
+/* ══ SLIDE 2 — PROBLEM ══ */
+#s2{background:#0a0000;}
+#s2::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,32,32,0.08) 100%);
+}
+#s2 .question{
+  font-size:clamp(28px,7vw,80px);
+  color:var(--white);
+  text-align:center;
+  line-height:1.1;
+  padding:0 40px;
+  animation:slideInUp 0.4s ease forwards;
+}
+#s2 .question span{color:var(--red);}
+#s2 .answer{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(14px,3vw,24px);
+  color:#888;margin-top:30px;
+  text-align:center;
+  animation:slideInUp 0.4s 0.2s ease both;
+}
+
+/* ══ SLIDE 3 — WHAT IS IT ══ */
+#s3{background:#000;}
+#s3 .label{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--teal);
+  font-size:clamp(10px,2vw,16px);
+  letter-spacing:0.5em;
+  text-transform:uppercase;
+  margin-bottom:16px;
+  animation:slideInLeft 0.3s ease forwards;
+}
+#s3 .title{
+  font-size:clamp(36px,9vw,100px);
+  color:var(--white);
+  text-align:center;
+  line-height:0.95;
+  animation:slideInLeft 0.3s 0.1s ease both;
+}
+#s3 .title em{color:var(--teal);font-style:normal;}
+#s3 .grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:30px;width:80vw;max-width:600px;
+  animation:slideInUp 0.3s 0.2s ease both;
+}
+#s3 .chip{
+  background:rgba(0,255,204,0.08);
+  border:1px solid rgba(0,255,204,0.3);
+  padding:12px 16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(10px,2vw,14px);
+  color:var(--teal);
+}
+
+/* ══ SLIDE 4 — THE MOMENT ══ */
+#s4{background:#000005;}
+#s4 .moment-title{
+  font-size:clamp(50px,12vw,130px);
+  color:var(--gold);
+  text-shadow:0 0 40px rgba(255,215,0,0.5);
+  animation:scaleIn 0.3s ease forwards;
+}
+#s4 .moment-sub{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(16px,3.5vw,36px);
+  color:var(--white);
+  text-align:center;
+  max-width:700px;
+  line-height:1.3;
+  padding:0 20px;
+  margin-top:20px;
+  animation:slideInUp 0.3s 0.15s ease both;
+}
+#s4 .props{
+  display:flex;gap:16px;margin-top:24px;flex-wrap:wrap;justify-content:center;
+  animation:slideInUp 0.3s 0.25s ease both;
+}
+#s4 .prop{
+  background:rgba(255,215,0,0.1);
+  border:1px solid rgba(255,215,0,0.4);
+  padding:8px 16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.8vw,14px);
+  color:var(--gold);
+}
+
+/* ══ SLIDE 5 — SENSORS ══ */
+#s5{background:#000;}
+#s5 .sensor-title{
+  font-size:clamp(40px,10vw,110px);
+  color:var(--white);
+  animation:shake 0.1s infinite;
+  text-align:center;
+}
+#s5 .sensor-list{
+  display:flex;flex-direction:column;gap:8px;
+  margin-top:24px;width:80vw;max-width:560px;
+}
+.sensor-row{
+  display:flex;align-items:center;gap:14px;
+  animation:slideInLeft 0.2s ease both;
+}
+.sensor-row .icon{font-size:clamp(20px,4vw,32px);}
+.sensor-row .name{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(12px,2.5vw,20px);
+  color:var(--teal);
+  flex:1;
+}
+.sensor-row .bar{
+  height:4px;flex:2;
+  background:linear-gradient(90deg,var(--teal),transparent);
+  animation:pulse 0.8s infinite;
+}
+
+/* ══ SLIDE 6 — HA-CHIP ══ */
+#s6{background:radial-gradient(ellipse at center,#001a00 0%,#000 70%);}
+#s6 .chip-title{
+  font-size:clamp(40px,10vw,110px);
+  color:#00ff44;
+  text-shadow:0 0 30px #00ff44;
+  animation:flicker 0.4s infinite;
+  text-align:center;
+}
+#s6 .chip-sub{
+  font-family:'Share Tech Mono',monospace;
+  color:#00cc33;font-size:clamp(11px,2.5vw,18px);
+  text-align:center;margin-top:12px;letter-spacing:0.1em;
+  animation:slideInUp 0.3s 0.1s ease both;
+}
+#s6 .anomalies{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:20px;width:80vw;max-width:500px;
+  animation:slideInUp 0.3s 0.2s ease both;
+}
+#s6 .anom{
+  background:rgba(0,255,68,0.08);
+  border-left:3px solid #00ff44;
+  padding:6px 10px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(8px,1.6vw,12px);
+  color:#00cc33;
+}
+#s6 .anom.bad{border-left-color:var(--red);color:var(--red);background:rgba(255,32,32,0.08);}
+
+/* ══ SLIDE 7 — STELE LANGUAGE ══ */
+#s7{background:#00000a;}
+#s7 .lang-title{
+  font-size:clamp(44px,11vw,120px);
+  color:var(--teal);
+  text-shadow:0 0 20px rgba(0,255,204,0.4);
+  animation:slideInRight 0.3s ease forwards;
+  text-align:center;
+}
+#s7 .lang-desc{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(16px,3.5vw,34px);
+  color:var(--white);text-align:center;
+  max-width:700px;padding:0 20px;
+  animation:slideInUp 0.3s 0.15s ease both;
+}
+#s7 .code-block{
+  background:rgba(0,255,204,0.06);
+  border:1px solid rgba(0,255,204,0.2);
+  padding:16px 20px;margin-top:16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.8vw,14px);
+  color:var(--teal);
+  line-height:1.8;
+  width:80vw;max-width:560px;
+  animation:slideInUp 0.3s 0.25s ease both;
+  white-space:pre;
+}
+.kw{color:#ff79c6;}.ty{color:#8be9fd;}
+.str{color:#f1fa8c;}.num{color:#bd93f9;}
+.cmt{color:#6272a4;}
+
+/* ══ SLIDE 8 — BLOCKCHAIN ══ */
+#s8{background:linear-gradient(180deg,#000 0%,#001033 100%);}
+#s8 .chain-title{
+  font-size:clamp(44px,11vw,120px);
+  color:var(--white);text-align:center;
+  animation:scaleIn 0.2s ease forwards;
+}
+#s8 .chain-title em{color:#4f8ef7;font-style:normal;}
+#s8 .chain-desc{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(12px,2.5vw,20px);
+  color:#4f8ef7;text-align:center;
+  margin-top:16px;
+  animation:slideInUp 0.3s 0.1s ease both;
+}
+#s8 .flow{
+  display:flex;align-items:center;gap:8px;
+  margin-top:24px;flex-wrap:wrap;justify-content:center;
+  animation:slideInUp 0.3s 0.2s ease both;
+}
+#s8 .node{
+  background:rgba(79,142,247,0.12);
+  border:1px solid rgba(79,142,247,0.4);
+  padding:10px 16px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.8vw,13px);
+  color:#4f8ef7;text-align:center;
+}
+#s8 .arrow{color:#4f8ef7;font-size:20px;}
+
+/* ══ SLIDE 9 — LEVELS ══ */
+#s9{background:#000;}
+#s9 .levels-title{
+  font-size:clamp(40px,10vw,110px);
+  color:var(--white);
+  animation:slideInLeft 0.3s ease forwards;
+  text-align:center;
+}
+#s9 .levels{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin-top:24px;width:88vw;max-width:700px;
+  animation:slideInUp 0.3s 0.15s ease both;
+}
+.lv{
+  padding:14px 8px;text-align:center;
+  border-top:3px solid;
+  font-size:clamp(8px,1.6vw,14px);
+}
+.lv .badge{font-size:clamp(22px,5vw,44px);display:block;font-family:'Black Ops One',sans-serif;}
+.lv .name{font-family:'Rajdhani',sans-serif;font-size:clamp(10px,2vw,16px);}
+.lv .detail{font-family:'Share Tech Mono',monospace;font-size:clamp(7px,1.3vw,10px);color:#888;margin-top:4px;}
+.lv0{border-color:#888;background:rgba(136,136,136,0.08);color:#aaa;}
+.lv1{border-color:#3fb950;background:rgba(63,185,80,0.1);color:#3fb950;}
+.lv2{border-color:#4f8ef7;background:rgba(79,142,247,0.1);color:#4f8ef7;}
+.lv3{border-color:#b97cf9;background:rgba(185,124,249,0.1);color:#b97cf9;}
+
+/* ══ SLIDE 10 — USE CASES ══ */
+#s10{background:#05000a;}
+#s10 .use-title{
+  font-size:clamp(40px,10vw,110px);
+  color:var(--white);text-align:center;
+  animation:slideInUp 0.3s ease forwards;
+}
+#s10 .use-title em{color:var(--gold);font-style:normal;}
+#s10 .cases{
+  display:flex;flex-direction:column;gap:12px;
+  margin-top:20px;width:82vw;max-width:600px;
+  animation:slideInUp 0.3s 0.1s ease both;
+}
+.case-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(255,215,0,0.05);
+  border-left:3px solid var(--gold);
+  padding:10px 14px;
+  animation:slideInLeft 0.3s ease both;
+}
+.case-item .emoji{font-size:clamp(18px,3vw,28px);}
+.case-item .text{font-family:'Rajdhani',sans-serif;font-size:clamp(13px,2.5vw,22px);color:var(--white);}
+.case-item .sub{font-family:'Share Tech Mono',monospace;font-size:clamp(8px,1.5vw,12px);color:#888;margin-top:2px;}
+
+/* ══ SLIDE 11 — EVERYWHERE ══ */
+#s11{
+  background:radial-gradient(ellipse at center,#0a0015 0%,#000 70%);
+  animation:redFlash 0.4s infinite;
+}
+#s11 .every-title{
+  font-size:clamp(50px,13vw,150px);
+  color:var(--white);text-align:center;line-height:0.85;
+  animation:shake 0.08s infinite;
+  text-shadow:6px 0 var(--red),-6px 0 var(--teal);
+}
+#s11 .every-sub{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(18px,4vw,42px);
+  color:var(--teal);text-align:center;
+  margin-top:16px;
+  animation:pulse 0.5s infinite;
+}
+#s11 .connected{
+  display:flex;flex-wrap:wrap;gap:8px;
+  justify-content:center;margin-top:20px;
+  animation:slideInUp 0.3s 0.15s ease both;
+  width:85vw;max-width:650px;
+}
+.conn-tag{
+  background:rgba(185,124,249,0.15);
+  border:1px solid rgba(185,124,249,0.4);
+  padding:6px 14px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(9px,1.8vw,14px);
+  color:#b97cf9;
+}
+
+/* ══ SLIDE 12 — CALL TO ACTION ══ */
+#s12{background:#000;}
+#s12::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(0,255,204,0.08) 0%,transparent 70%);
+}
+#s12 .cta-pre{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--teal);font-size:clamp(10px,2vw,16px);
+  letter-spacing:0.5em;
+  animation:flicker 0.5s infinite;
+  margin-bottom:12px;
+}
+#s12 .cta-big{
+  font-family:'Black Ops One',sans-serif;
+  font-size:clamp(60px,15vw,160px);
+  color:var(--white);text-align:center;line-height:0.9;
+  animation:scaleIn 0.3s ease forwards;
+  text-shadow:0 0 60px rgba(0,255,204,0.3);
+}
+#s12 .cta-big em{
+  display:block;
+  background:linear-gradient(90deg,var(--teal),#4f8ef7);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-style:normal;
+}
+#s12 .cta-sub{
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(18px,4vw,40px);
+  color:#ccc;text-align:center;margin-top:16px;
+  animation:slideInUp 0.3s 0.2s ease both;
+}
+#s12 .cta-url{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--teal);font-size:clamp(14px,3vw,28px);
+  margin-top:20px;letter-spacing:0.15em;
+  border:1px solid var(--teal);padding:10px 28px;
+  animation:pulse 1s infinite;
+}
+
+/* ── SCAN LINE SWEEP ── */
+.scan-sweep{
+  position:absolute;width:100%;height:6px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,204,0.6),transparent);
+  animation:scanline 1.5s linear infinite;
+  pointer-events:none;z-index:100;
+}
+
+/* ── BOTTOM TIMESTAMP ── */
+.timestamp{
+  position:fixed;bottom:20px;left:20px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(8px,1.5vw,11px);
+  color:rgba(0,255,204,0.4);
+  letter-spacing:0.2em;
+  z-index:1000;
+}
+
+/* ── PROGRESS BAR ── */
+#progress{
+  position:fixed;bottom:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),#4f8ef7);
+  transition:width 0.1s linear;
+  z-index:9998;
+  box-shadow:0 0 8px var(--teal);
+}
+
+/* ── SLIDE COUNTER ── */
+#counter{
+  position:fixed;top:20px;right:20px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(10px,2vw,14px);
+  color:rgba(0,255,204,0.5);
+  z-index:1000;letter-spacing:0.1em;
+}
+
+/* ── REPLAY BTN ── */
+#replay{
+  position:fixed;bottom:40px;right:30px;
+  background:rgba(0,255,204,0.15);
+  border:1px solid var(--teal);
+  color:var(--teal);
+  font-family:'Share Tech Mono',monospace;
+  font-size:13px;padding:10px 20px;
+  cursor:pointer;display:none;
+  z-index:1000;letter-spacing:0.1em;
+}
+#replay:hover{background:rgba(0,255,204,0.25);}
+
+/* ── VOICEOVER CAPTION ── */
+#caption{
+  position:fixed;bottom:60px;left:50%;transform:translateX(-50%);
+  font-family:'Rajdhani',sans-serif;
+  font-size:clamp(16px,3.5vw,28px);
+  color:var(--white);
+  text-align:center;
+  width:85vw;max-width:700px;
+  text-shadow:2px 2px 8px #000,0 0 20px rgba(0,0,0,0.8);
+  z-index:1000;
+  opacity:0;
+  transition:opacity 0.2s;
+  pointer-events:none;
+  line-height:1.3;
+}
+#caption.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<div id="reel">
+  <div class="scan-sweep"></div>
+
+  <!-- S1: COLD OPEN -->
+  <div class="slide" id="s1">
+    <div class="big-text">HOLY<br>AXIOM</div>
+    <div class="sub">[ CRYPTOGRAPHIC PROOF OF PHYSICAL REALITY ]</div>
+  </div>
+
+  <!-- S2: THE PROBLEM -->
+  <div class="slide" id="s2">
+    <div class="question">
+      CAN YOU PROVE<br>
+      <span>SOMETHING REALLY<br>HAPPENED?</span>
+    </div>
+    <div class="answer">// not a screenshot. not metadata. actual cryptographic proof.</div>
+  </div>
+
+  <!-- S3: WHAT IS IT -->
+  <div class="slide" id="s3">
+    <div class="label">► introducing</div>
+    <div class="title">THE<br><em>MOMENT</em></div>
+    <div class="grid">
+      <div class="chip">📍 GPS_SIGNED</div>
+      <div class="chip">⏱ TIME_LOCKED</div>
+      <div class="chip">🎥 MEDIA_HASHED</div>
+      <div class="chip">🔒 CHIP_SEALED</div>
+    </div>
+  </div>
+
+  <!-- S4: THE MOMENT -->
+  <div class="slide" id="s4">
+    <div class="moment-title">ONE MOMENT.</div>
+    <div class="moment-sub">Every second of reality — sealed, signed, and anchored to the blockchain forever.</div>
+    <div class="props">
+      <div class="prop">A — AUTHORSHIP</div>
+      <div class="prop">B — BINDING</div>
+      <div class="prop">C — CHRONOLOGY</div>
+      <div class="prop">D — DISTRIBUTION</div>
+      <div class="prop">E — ENTROPY</div>
+    </div>
+  </div>
+
+  <!-- S5: SENSORS -->
+  <div class="slide" id="s5">
+    <div class="sensor-title">6 ENTROPY<br>STREAMS.</div>
+    <div class="sensor-list">
+      <div class="sensor-row" style="animation-delay:0.05s"><span class="icon">📡</span><span class="name">GPS</span><div class="bar"></div></div>
+      <div class="sensor-row" style="animation-delay:0.1s"><span class="icon">⚡</span><span class="name">IMU / ACCELEROMETER</span><div class="bar"></div></div>
+      <div class="sensor-row" style="animation-delay:0.15s"><span class="icon">🎙</span><span class="name">AUDIO ADC</span><div class="bar"></div></div>
+      <div class="sensor-row" style="animation-delay:0.2s"><span class="icon">📷</span><span class="name">OPTICAL PRNU</span><div class="bar"></div></div>
+      <div class="sensor-row" style="animation-delay:0.25s"><span class="icon">⏰</span><span class="name">ATOMIC CLOCK</span><div class="bar"></div></div>
+      <div class="sensor-row" style="animation-delay:0.3s"><span class="icon">🌀</span><span class="name">ENTROPY POOL</span><div class="bar"></div></div>
+    </div>
+  </div>
+
+  <!-- S6: HA-CHIP -->
+  <div class="slide" id="s6">
+    <div class="chip-title">HA-CHIP</div>
+    <div class="chip-sub">// the trust boundary. raw data never leaves.</div>
+    <div class="anomalies">
+      <div class="anom bad">✗ SPOOFED_GPS</div>
+      <div class="anom bad">✗ REPLAY_ATTACK</div>
+      <div class="anom bad">✗ CLOCK_JUMP</div>
+      <div class="anom bad">✗ SYNTHETIC_AUDIO</div>
+      <div class="anom bad">✗ SCREEN_CAPTURE</div>
+      <div class="anom bad">✗ LOW_ENTROPY</div>
+      <div class="anom" style="border-left-color:var(--teal);color:var(--teal);background:rgba(0,255,204,0.08)">✓ SEALED</div>
+      <div class="anom" style="border-left-color:var(--teal);color:var(--teal);background:rgba(0,255,204,0.08)">✓ ATTESTED</div>
+    </div>
+  </div>
+
+  <!-- S7: STELE LANGUAGE -->
+  <div class="slide" id="s7">
+    <div class="lang-title">STELE</div>
+    <div class="lang-desc">The world's first language for cryptographic claims about physical reality.</div>
+    <div class="code-block"><span class="kw">proof</span> <span class="ty">Session</span>(<span class="str">"my-session"</span>) {
+  <span class="kw">requires</span> <span class="num">L1</span>
+  <span class="kw">at</span> <span class="ty">Time</span>(<span class="num">1716422400000</span> ± <span class="num">200</span>ms) <span class="kw">from</span> <span class="ty">Clock</span>()
+  <span class="kw">at</span> <span class="ty">Place</span>(<span class="num">37.77°N</span>, <span class="num">122.41°W</span> ± <span class="num">50</span>m) <span class="kw">from</span> <span class="ty">GPS</span>()
+  <span class="kw">attested</span> <span class="ty">Score</span>(<span class="num">87</span>) <span class="kw">by</span> <span class="ty">Chip</span>(<span class="str">"ha-chip-v1"</span>) <span class="kw">level</span> <span class="num">L1</span>
+} <span class="cmt">// → compiles to Solidity</span></div>
+  </div>
+
+  <!-- S8: BLOCKCHAIN -->
+  <div class="slide" id="s8">
+    <div class="chain-title">ON-<em>CHAIN</em><br>FOREVER.</div>
+    <div class="chain-desc">// Base L2 · Merkle segments · 30 moments/block</div>
+    <div class="flow">
+      <div class="node">SENSOR<br>DATA</div>
+      <div class="arrow">→</div>
+      <div class="node">HA-CHIP<br>SEAL</div>
+      <div class="arrow">→</div>
+      <div class="node">STELE<br>PROOF</div>
+      <div class="arrow">→</div>
+      <div class="node">SOLIDITY<br>VERIFY</div>
+      <div class="arrow">→</div>
+      <div class="node">BASE<br>L2 ⛓</div>
+    </div>
+  </div>
+
+  <!-- S9: LEVELS -->
+  <div class="slide" id="s9">
+    <div class="levels-title">4 TRUST<br>LEVELS.</div>
+    <div class="levels">
+      <div class="lv lv0">
+        <span class="badge">L0</span>
+        <span class="name">SOFTWARE</span>
+        <div class="detail">Browser<br>Web Crypto</div>
+      </div>
+      <div class="lv lv1">
+        <span class="badge">L1</span>
+        <span class="name">CHIP</span>
+        <div class="detail">ATECC608B<br>±200ms</div>
+      </div>
+      <div class="lv lv2">
+        <span class="badge">L2</span>
+        <span class="name">ATOMIC</span>
+        <div class="detail">CSAC Clock<br>±10ms</div>
+      </div>
+      <div class="lv lv3">
+        <span class="badge">L3</span>
+        <span class="name">SOVEREIGN</span>
+        <div class="detail">Own PCB<br>Court grade</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S10: USE CASES -->
+  <div class="slide" id="s10">
+    <div class="use-title">WHERE IT<br><em>MATTERS.</em></div>
+    <div class="cases">
+      <div class="case-item" style="animation-delay:0.05s">
+        <span class="emoji">⚖️</span>
+        <div><div class="text">LEGAL EVIDENCE</div><div class="sub">courtroom-grade video proof</div></div>
+      </div>
+      <div class="case-item" style="animation-delay:0.1s">
+        <span class="emoji">📰</span>
+        <div><div class="text">WAR JOURNALISM</div><div class="sub">tamper-proof field reporting</div></div>
+      </div>
+      <div class="case-item" style="animation-delay:0.15s">
+        <span class="emoji">🛡</span>
+        <div><div class="text">INSURANCE CLAIMS</div><div class="sub">undeniable timestamped proof</div></div>
+      </div>
+      <div class="case-item" style="animation-delay:0.2s">
+        <span class="emoji">🤖</span>
+        <div><div class="text">AI CONTENT AUTH</div><div class="sub">prove this wasn't generated by AI</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S11: INTERCONNECTED EVERYWHERE -->
+  <div class="slide" id="s11">
+    <div class="every-title">INTER-<br>CONNECTED<br>TO</div>
+    <div class="every-sub">EVERYTHING.</div>
+    <div class="connected">
+      <div class="conn-tag">SMARTPHONES</div>
+      <div class="conn-tag">SMART CONTRACTS</div>
+      <div class="conn-tag">SECURITY CAMS</div>
+      <div class="conn-tag">DASHCAMS</div>
+      <div class="conn-tag">DRONES</div>
+      <div class="conn-tag">BODYCAMS</div>
+      <div class="conn-tag">IoT SENSORS</div>
+      <div class="conn-tag">SATELLITES</div>
+      <div class="conn-tag">COURTS</div>
+      <div class="conn-tag">NEWSROOMS</div>
+      <div class="conn-tag">HOSPITALS</div>
+      <div class="conn-tag">GOVERNMENTS</div>
+    </div>
+  </div>
+
+  <!-- S12: CTA -->
+  <div class="slide" id="s12">
+    <div class="cta-pre">[ THE FUTURE OF TRUTH ]</div>
+    <div class="cta-big">
+      HOLY<br>
+      <em>AXIOM</em>
+    </div>
+    <div class="cta-sub">If it happened — there is proof.</div>
+    <div class="cta-url">holyaxiom.io</div>
+  </div>
+
+</div>
+
+<!-- UI -->
+<div class="timestamp" id="ts">00:00.000</div>
+<div id="counter">01 / 12</div>
+<div id="progress" style="width:0%"></div>
+<div id="caption"></div>
+<button id="replay" onclick="startReel()">↺ REPLAY</button>
+
+<script>
+// ── VOICEOVER SCRIPT ────────────────────────────────────────────────────────
+const SCRIPT = [
+  "HolyAxiom.",                                                            // s1
+  "Can you actually prove something happened? Not a screenshot. Proof.",   // s2
+  "Introducing the Moment — a cryptographic seal of physical reality.",    // s3
+  "Every second — sealed, signed, and locked to the blockchain forever.",  // s4
+  "Six independent entropy streams feeding the trust engine.",             // s5
+  "The ha-chip — nothing gets in, nothing gets out. Tamper-proof.",        // s6
+  "Stele — the world's first language for writing physical reality claims.",// s7
+  "On-chain. Forever. Verifiable by anyone, anywhere.",                    // s8
+  "Four hardware levels. From your phone to courtroom-grade silicon.",     // s9
+  "Legal evidence. War journalism. Insurance. AI authentication.",         // s10
+  "Interconnected to everything. Every camera. Every sensor. Every chain.",// s11
+  "HolyAxiom. If it happened — there is proof.",                           // s12
+];
+
+// ── TIMING (ms per slide) ───────────────────────────────────────────────────
+const DURATIONS = [1600,2200,2000,2200,2200,2200,2400,2000,2200,2400,2600,3000];
+const TOTAL = DURATIONS.reduce((a,b)=>a+b,0);
+
+let currentSlide = 0;
+let startTime    = 0;
+let rafId        = null;
+let elapsed      = 0;
+let slideStart   = 0;
+
+const slides  = document.querySelectorAll('.slide');
+const caption = document.getElementById('caption');
+const counter = document.getElementById('counter');
+const ts      = document.getElementById('ts');
+const prog    = document.getElementById('progress');
+const replay  = document.getElementById('replay');
+
+function showSlide(idx){
+  slides.forEach((s,i)=>{
+    s.classList.toggle('active', i===idx);
+    // re-trigger animations
+    if(i===idx){
+      s.querySelectorAll('[style*="animation-delay"]').forEach(el=>{
+        el.style.animation='none';
+        requestAnimationFrame(()=>{el.style.animation='';});
+      });
+    }
+  });
+  caption.textContent = SCRIPT[idx] ?? '';
+  caption.classList.add('show');
+  counter.textContent = `${String(idx+1).padStart(2,'0')} / ${slides.length}`;
+}
+
+function tick(now){
+  if(!startTime) startTime = now;
+  elapsed = now - startTime;
+
+  // progress bar
+  prog.style.width = Math.min(elapsed/TOTAL*100,100)+'%';
+
+  // timestamp
+  const ms = elapsed % 1000;
+  const s  = Math.floor(elapsed/1000) % 60;
+  const m  = Math.floor(elapsed/60000);
+  ts.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}.${String(ms).padStart(3,'0')}`;
+
+  // which slide?
+  let acc = 0, idx = 0;
+  for(let i=0;i<DURATIONS.length;i++){
+    if(elapsed < acc + DURATIONS[i]){ idx=i; slideStart=acc; break; }
+    acc += DURATIONS[i];
+    idx = DURATIONS.length - 1;
+    slideStart = acc - DURATIONS[idx];
+  }
+
+  if(idx !== currentSlide){
+    currentSlide = idx;
+    showSlide(idx);
+  }
+
+  if(elapsed < TOTAL){
+    rafId = requestAnimationFrame(tick);
+  } else {
+    // end
+    prog.style.width='100%';
+    replay.style.display='block';
+    caption.textContent = '🔗 holyaxiom.io';
+    caption.classList.add('show');
+  }
+}
+
+function startReel(){
+  startTime = 0;
+  elapsed   = 0;
+  currentSlide = -1;
+  replay.style.display='none';
+  if(rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(tick);
+}
+
+// Boot
+window.addEventListener('load', ()=>{
+  showSlide(0);
+  setTimeout(startReel, 400);
+});
+
+// Click to skip
+document.getElementById('reel').addEventListener('click',()=>{
+  if(elapsed >= TOTAL){ startReel(); return; }
+  // advance to next slide
+  let acc=0;
+  for(let i=0;i<=currentSlide;i++) acc+=DURATIONS[i];
+  startTime = performance.now() - acc;
+  currentSlide = -1;
+});
+</script>
+
+<!-- PHONK INSTRUCTIONS OVERLAY (remove before recording) -->
+<div id="music-note" style="
+  position:fixed;top:20px;left:50%;transform:translateX(-50%);
+  background:rgba(0,0,0,0.85);border:1px solid rgba(0,255,204,0.3);
+  padding:10px 20px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:rgba(0,255,204,0.7);text-align:center;
+  z-index:9999;letter-spacing:0.1em;
+  pointer-events:none;
+  ">
+  🎵 ADD PHONK TRACK IN EDIT · CLICK SCREEN TO ADVANCE · SCREEN RECORD AT 1080×1920
+</div>
+
+</body>
+</html>

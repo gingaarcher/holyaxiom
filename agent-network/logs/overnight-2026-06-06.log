@@ -1,0 +1,70 @@
+[2026-06-06T21:32:37.612Z] HolyAxiom Agent Runner — 2026-06-06T21:32:37.612Z
+[2026-06-06T21:32:37.612Z] Providers: Anthropic=true | Groq=false | Gemini=false | Together=false
+[2026-06-06T21:32:37.613Z] 
+████████████████████████████████████████████████████████████
+[2026-06-06T21:32:37.613Z] FULL SWEEP — all 5 cycles, 15 agents
+[2026-06-06T21:32:37.613Z] ████████████████████████████████████████████████████████████
+[2026-06-06T21:32:37.613Z] 
+════════════════════════════════════════════════════════════
+[2026-06-06T21:32:37.613Z] Starting Cycle A: [research-hardware, research-crypto, research-patent]
+[2026-06-06T21:32:37.613Z] ════════════════════════════════════════════════════════════
+[2026-06-06T21:32:37.613Z]   → Running research-hardware...
+[2026-06-06T21:32:37.624Z]   → Running research-crypto...
+[2026-06-06T21:32:37.625Z]   → Running research-patent...
+[2026-06-06T21:49:43.141Z]   ✗ research-hardware failed: read ECONNRESET
+[2026-06-06T21:49:43.141Z]   ✗ research-crypto failed: Timeout
+[2026-06-06T21:49:43.141Z]   ✗ research-patent failed: Timeout
+[2026-06-06T21:49:43.141Z] Cycle A complete: 0 succeeded, 3 failed
+[2026-06-06T21:49:43.142Z] 
+════════════════════════════════════════════════════════════
+[2026-06-06T21:49:43.142Z] Starting Cycle B: [research-language, engineering, code-builder]
+[2026-06-06T21:49:43.142Z] ════════════════════════════════════════════════════════════
+[2026-06-06T21:49:43.142Z]   → Running research-language...
+[2026-06-06T21:49:43.143Z]   → Running engineering...
+[2026-06-06T21:49:43.144Z]   → Running code-builder...
+[2026-06-06T22:04:49.818Z]   ✗ research-language failed: Timeout
+[2026-06-06T22:04:49.820Z]   ✗ engineering failed: Timeout
+[2026-06-06T22:04:49.820Z]   ✗ code-builder failed: Timeout
+[2026-06-06T22:04:49.820Z] Cycle B complete: 0 succeeded, 3 failed
+[2026-06-06T22:04:49.820Z] 
+════════════════════════════════════════════════════════════
+[2026-06-06T22:04:49.820Z] Starting Cycle C: [research-quantum, research-optical, research-market]
+[2026-06-06T22:04:49.821Z] ════════════════════════════════════════════════════════════
+[2026-06-06T22:04:49.821Z]   → Running research-quantum...
+[2026-06-06T22:04:49.822Z]   → Running research-optical...
+[2026-06-06T22:04:49.823Z]   → Running research-market...
+[2026-06-06T22:22:48.562Z]   ✗ research-quantum failed: Timeout
+[2026-06-06T22:22:48.562Z]   ✗ research-optical failed: Timeout
+[2026-06-06T22:22:48.562Z]   ✗ research-market failed: Timeout
+[2026-06-06T22:22:48.562Z] Cycle C complete: 0 succeeded, 3 failed
+[2026-06-06T22:22:48.563Z] 
+════════════════════════════════════════════════════════════
+[2026-06-06T22:22:48.563Z] Starting Cycle D: [research-distributed, pattern-synthesis, daily-brief]
+[2026-06-06T22:22:48.563Z] ════════════════════════════════════════════════════════════
+[2026-06-06T22:22:48.563Z]   → Running research-distributed...
+[2026-06-06T22:22:48.564Z]   → Running pattern-synthesis...
+[2026-06-06T22:22:48.564Z]   → Running daily-brief...
+[2026-06-06T22:33:31.193Z]   ✗ research-distributed failed: Timeout
+[2026-06-06T22:33:31.362Z]   ✗ pattern-synthesis failed: Timeout
+[2026-06-06T22:33:31.362Z]   ✗ daily-brief failed: Timeout
+[2026-06-06T22:33:31.362Z] Cycle D complete: 0 succeeded, 3 failed
+[2026-06-06T22:33:31.362Z] 
+════════════════════════════════════════════════════════════
+[2026-06-06T22:33:31.362Z] Starting Cycle E: [stele-builder, website-builder, chip-integrator]
+[2026-06-06T22:33:31.362Z] ════════════════════════════════════════════════════════════
+[2026-06-06T22:33:31.362Z]   ⚡ Pre-flight: running stele tests before build cycle...
+[2026-06-06T22:33:31.550Z]   ✓ Stele tests: PASSING
+[2026-06-06T22:33:31.550Z]   → Running stele-builder...
+[2026-06-06T22:33:31.550Z]   → Running website-builder...
+[2026-06-06T22:33:31.551Z]   → Running chip-integrator...
+[2026-06-06T22:49:45.072Z]   ✗ stele-builder failed: Timeout
+[2026-06-06T22:49:45.076Z]   ✗ website-builder failed: Timeout
+[2026-06-06T22:49:45.076Z]   ✗ chip-integrator failed: read ECONNRESET
+[2026-06-06T22:49:45.076Z] Cycle E complete: 0 succeeded, 3 failed
+[2026-06-06T22:49:45.077Z] 
+████████████████████████████████████████████████████████████
+[2026-06-06T22:49:45.077Z] FULL SWEEP DONE in 4627s — 0 agents succeeded, 15 failed
+[2026-06-06T22:49:45.077Z] Results: A:0/3 | B:0/3 | C:0/3 | D:0/3 | E:0/3
+[2026-06-06T22:49:45.077Z] ████████████████████████████████████████████████████████████
+
+[2026-06-06T22:49:45.078Z] Total runs to date: 47

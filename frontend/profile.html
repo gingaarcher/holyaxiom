@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofLens — Profile</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black:#000; --card:#111; --border:#1f1f1f; --green:#00ff88; --muted:#555; --text:#e8e8e8; --mono:'JetBrains Mono',monospace; }
+    body { background:var(--black); color:var(--text); font-family:var(--mono); min-height:100vh; }
+
+    nav { display:flex; align-items:center; justify-content:space-between; padding:20px 32px; border-bottom:1px solid var(--border); background:rgba(0,0,0,0.95); position:sticky; top:0; z-index:100; }
+    .logo { font-size:18px; font-weight:700; letter-spacing:0.1em; color:var(--green); }
+    .logo span { color:var(--text); }
+    nav a { color:var(--muted); text-decoration:none; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+    nav a:hover { color:var(--green); }
+    .nav-links { display:flex; gap:28px; align-items:center; }
+
+    .main { max-width:800px; margin:0 auto; padding:40px 32px; }
+
+    /* Identity card */
+    .identity-card {
+      border: 1px solid var(--green);
+      background: var(--card);
+      padding: 32px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .identity-card::before {
+      content: 'IDENTITY ROOT';
+      position: absolute; top:-1px; left:24px;
+      background:var(--green); color:var(--black);
+      font-size:9px; font-weight:700; letter-spacing:0.2em;
+      padding: 2px 8px;
+    }
+
+    .identity-field { margin-bottom:16px; }
+    .identity-label { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+    .identity-value { font-size:12px; color:var(--green); word-break:break-all; }
+
+    .rep-score {
+      font-size:48px; font-weight:700; color:var(--green);
+      display:inline-block; margin-right:8px;
+    }
+    .rep-label { font-size:11px; color:var(--muted); }
+
+    /* Stats row */
+    .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:32px; }
+    .stat { border:1px solid var(--border); background:var(--card); padding:16px; }
+    .stat-n { font-size:28px; font-weight:700; color:var(--green); }
+    .stat-l { font-size:10px; color:var(--muted); letter-spacing:0.15em; text-transform:uppercase; margin-top:4px; }
+
+    /* Buttons */
+    .btn { padding:10px 20px; border:1px solid; background:transparent; cursor:pointer; font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; transition:all 0.2s; }
+    .btn-green { border-color:var(--green); color:var(--green); }
+    .btn-green:hover { background:var(--green); color:var(--black); }
+    .btn-muted { border-color:var(--muted); color:var(--muted); }
+    .btn-muted:hover { border-color:var(--text); color:var(--text); }
+
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
+
+    /* Section */
+    .section-title { font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+
+    /* Storage bar */
+    .storage-bar-wrap { background:var(--border); height:4px; margin:8px 0; }
+    .storage-bar { background:var(--green); height:4px; transition:width 0.5s; }
+
+    /* Generate identity CTA */
+    .generate-cta { border:1px dashed var(--border); padding:48px 32px; text-align:center; margin-bottom:32px; }
+    .generate-cta h3 { font-size:16px; margin-bottom:8px; }
+    .generate-cta p { font-size:12px; color:var(--muted); margin-bottom:24px; line-height:1.6; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PROOF<span>LENS</span></div>
+  <div class="nav-links">
+    <a href="/index.html">Feed</a>
+    <a href="/vault.html">Vault</a>
+    <a href="/blockchain.html">Verify</a>
+    <a href="/profile.html">Profile</a>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- Identity section -->
+  <div id="identitySection"></div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-n" id="statProofs">0</div>
+      <div class="stat-l">Proofs</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n" id="statPublished">0</div>
+      <div class="stat-l">Published</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n" id="statChained">0</div>
+      <div class="stat-l">On-Chain</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n" id="statRep">—</div>
+      <div class="stat-l">Reputation</div>
+    </div>
+  </div>
+
+  <!-- Storage -->
+  <div class="section-title">Local Storage</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:6px">
+    <span id="storageUsed">0</span> KB used of 5 MB
+  </div>
+  <div class="storage-bar-wrap">
+    <div class="storage-bar" id="storageBar" style="width:0%"></div>
+  </div>
+
+  <div style="margin-top:32px">
+    <div class="section-title">Account</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+      Logged in as: <span id="userEmail" style="color:var(--text)">—</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-muted" onclick="exportIdentity()">Export Identity Card</button>
+      <button class="btn btn-muted" onclick="ProofLensAuth.logout()">Sign Out</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="../backend/auth.js"></script>
+<script src="../backend/storage.js"></script>
+<script src="../backend/identity.js"></script>
+<script>
+  ProofLensAuth.requireLogin();
+
+  const user = ProofLensAuth.getUser();
+  document.getElementById('userEmail').textContent = user.email;
+
+  async function init() {
+    await identity.init();
+    const hasId = await identity.hasIdentity();
+
+    if (!hasId) {
+      document.getElementById('identitySection').innerHTML = `
+        <div class="generate-cta">
+          <h3>No Identity Root Found</h3>
+          <p>Your identity root is a cryptographic key pair generated on your device.<br>
+          The private key never leaves your browser. Every Moment you capture is signed with it.</p>
+          <button class="btn btn-green" onclick="generateIdentity()">Generate Identity Root</button>
+        </div>
+      `;
+    } else {
+      const id = await identity.getIdentity();
+      document.getElementById('identitySection').innerHTML = `
+        <div class="identity-card">
+          <div class="identity-field">
+            <div class="identity-label">Device ID</div>
+            <div class="identity-value">${id.deviceId}</div>
+          </div>
+          <div class="identity-field">
+            <div class="identity-label">Public Key</div>
+            <div class="identity-value">${id.pubKeyHex.slice(0,64)}...</div>
+          </div>
+          <div class="identity-field">
+            <div class="identity-label">Created</div>
+            <div class="identity-value">${new Date(id.createdAt).toLocaleString()}</div>
+          </div>
+          <div class="identity-field">
+            <div class="identity-label">Private Key</div>
+            <div class="identity-value" style="color:var(--muted)">Non-extractable — stored in browser only</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Stats
+    const st = storage.stats();
+    document.getElementById('statProofs').textContent    = st.totalProofs;
+    document.getElementById('statPublished').textContent = JSON.parse(localStorage.getItem('prooflens_public_proofs')||'[]').length;
+    document.getElementById('statChained').textContent   = '—';
+    document.getElementById('storageUsed').textContent   = Math.round(st.localStorageUsed / 1024);
+
+    const pct = Math.min(100, (st.localStorageUsed / (5 * 1024 * 1024)) * 100);
+    document.getElementById('storageBar').style.width = pct + '%';
+  }
+
+  async function generateIdentity() {
+    const btn = event.target;
+    btn.textContent = 'Generating...';
+    btn.disabled    = true;
+    await identity.generateKeyPair();
+    await init();
+  }
+
+  async function exportIdentity() {
+    try {
+      const card = await identity.exportIdentityCard();
+      const blob = new Blob([JSON.stringify(card, null, 2)], { type: 'application/json' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = 'prooflens-identity-' + card.deviceId.slice(3,11) + '.json';
+      a.click();
+    } catch(e) {
+      alert(e.message);
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>

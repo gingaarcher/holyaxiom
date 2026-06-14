@@ -12,7 +12,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a class="nav-logo" href="index-public.html"><span class="logo-hex">⬡</span> HolyAxiom</a>
+    <a class="nav-logo" href="index.html"><span class="logo-hex">⬡</span> HolyAxiom</a>
     <ul class="nav-links">
       <li><a href="mission.html">Mission</a></li>
       <li><a href="language.html">Stele</a></li>
@@ -413,26 +413,110 @@ document.querySelectorAll('.tier-btn[data-amount]').forEach(btn => {
   });
 });
 
-// ── Wallet connect (placeholder — replace with wagmi/ethers)
+// ── Constants
+const TREASURY   = '0x0A4cCA48093054108B9B5ba7D95BAdEc65329053';
+const USDC_BASE  = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+const BASE_CHAIN = '0x2105'; // Base mainnet chain ID
+
+// ── Wallet state
+let connectedAccount = null;
+
+// ── Switch to Base network
+async function switchToBase() {
+  try {
+    await window.ethereum.request({
+      method: 'wallet_switchEthereumChain',
+      params: [{ chainId: BASE_CHAIN }],
+    });
+  } catch (e) {
+    if (e.code === 4902) {
+      await window.ethereum.request({
+        method: 'wallet_addEthereumChain',
+        params: [{
+          chainId: BASE_CHAIN,
+          chainName: 'Base',
+          nativeCurrency: { name: 'ETH', symbol: 'ETH', decimals: 18 },
+          rpcUrls: ['https://mainnet.base.org'],
+          blockExplorerUrls: ['https://basescan.org'],
+        }],
+      });
+    }
+  }
+}
+
+// ── Connect wallet
 async function connectWallet() {
-  if(typeof window.ethereum === 'undefined') {
+  if (typeof window.ethereum === 'undefined') {
     alert('No wallet detected. Install MetaMask or use a Web3 browser.');
     return;
   }
   try {
-    const accounts = await window.ethereum.request({method:'eth_requestAccounts'});
-    document.getElementById('backer-wallet').value = accounts[0];
-    document.getElementById('eth-address').textContent = '0x0A4cCA48093054108B9B5ba7D95BAdEc65329053';
-    document.getElementById('connect-wallet-btn').textContent = '✓ Connected: ' + accounts[0].slice(0,8) + '...';
-  } catch(e) {
+    await switchToBase();
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    connectedAccount = accounts[0];
+    document.getElementById('backer-wallet').value = connectedAccount;
+    document.getElementById('eth-address').textContent = TREASURY;
+    document.getElementById('connect-wallet-btn').textContent = '✓ ' + connectedAccount.slice(0,6) + '...' + connectedAccount.slice(-4);
+    document.getElementById('connect-wallet-btn').style.background = 'var(--green)';
+    document.getElementById('send-eth-btn')?.removeAttribute('disabled');
+    document.getElementById('send-usdc-btn')?.removeAttribute('disabled');
+  } catch (e) {
     console.error(e);
   }
 }
 
-function copyAddress(type) {
-  const addr = document.getElementById('eth-address').textContent;
-  navigator.clipboard.writeText(addr);
-  alert('Address copied!');
+// ── Send ETH to treasury
+async function sendETH(amountUSD) {
+  if (!connectedAccount) { await connectWallet(); return; }
+  try {
+    const ethPrice = 3400; // rough estimate — real app would fetch live price
+    const ethAmount = (amountUSD / ethPrice).toFixed(6);
+    const weiHex = '0x' + Math.floor(parseFloat(ethAmount) * 1e18).toString(16);
+    const txHash = await window.ethereum.request({
+      method: 'eth_sendTransaction',
+      params: [{ from: connectedAccount, to: TREASURY, value: weiHex }],
+    });
+    document.getElementById('backer-tx').value = txHash;
+    showTxSuccess(txHash, 'ETH');
+  } catch (e) {
+    if (e.code !== 4001) alert('Transaction failed: ' + e.message);
+  }
+}
+
+// ── Send USDC to treasury
+async function sendUSDC(amount) {
+  if (!connectedAccount) { await connectWallet(); return; }
+  try {
+    const amountHex = '0x' + (amount * 1e6).toString(16);
+    const data = '0xa9059cbb' +
+      TREASURY.slice(2).padStart(64, '0') +
+      amountHex.slice(2).padStart(64, '0');
+    const txHash = await window.ethereum.request({
+      method: 'eth_sendTransaction',
+      params: [{ from: connectedAccount, to: USDC_BASE, data }],
+    });
+    document.getElementById('backer-tx').value = txHash;
+    showTxSuccess(txHash, 'USDC');
+  } catch (e) {
+    if (e.code !== 4001) alert('Transaction failed: ' + e.message);
+  }
+}
+
+// ── Show success + link to Basescan
+function showTxSuccess(txHash, token) {
+  const url = 'https://basescan.org/tx/' + txHash;
+  const msg = document.createElement('div');
+  msg.style.cssText = 'background:rgba(63,185,80,0.15);border:1px solid #3fb950;border-radius:8px;padding:16px;margin-top:16px;font-size:14px;color:#3fb950;';
+  msg.innerHTML = `✓ ${token} sent! <a href="${url}" target="_blank" style="color:#00d4aa">View on Basescan →</a><br><small style="color:#6b7689;word-break:break-all;">${txHash}</small>`;
+  document.getElementById('method-eth')?.appendChild(msg);
+  document.getElementById('contribute')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function copyAddress() {
+  navigator.clipboard.writeText(TREASURY);
+  const btn = event.target;
+  btn.textContent = '✓ Copied';
+  setTimeout(() => btn.textContent = 'Copy', 2000);
 }
 
 function joinWaitlist() {

@@ -46,7 +46,7 @@
 <section class="fund-stats-bar">
   <div class="fund-stats-inner">
     <div class="fund-stat">
-      <span class="fund-stat-num accent" id="raised-amount">$0</span>
+      <span class="fund-stat-num accent" id="raised-amount">…</span>
       <span class="fund-stat-label">raised</span>
     </div>
     <div class="fund-stat-divider"></div>
@@ -56,13 +56,13 @@
     </div>
     <div class="fund-stat-divider"></div>
     <div class="fund-stat">
-      <span class="fund-stat-num" id="backer-count">0</span>
+      <span class="fund-stat-num" id="backer-count">…</span>
       <span class="fund-stat-label">backers</span>
     </div>
     <div class="fund-stat-divider"></div>
     <div class="fund-stat">
-      <span class="fund-stat-num" id="days-left">60</span>
-      <span class="fund-stat-label">days left</span>
+      <span class="fund-stat-num" id="days-left">Open</span>
+      <span class="fund-stat-label" id="days-left-label">rolling round</span>
     </div>
   </div>
   <div class="fund-progress-track">
@@ -132,7 +132,7 @@
           <div class="tier-tagline">You believe in this</div>
         </div>
         <ul class="tier-perks">
-          <li>On-chain backer badge (Base NFT)</li>
+          <li>Permanent on-chain record of your backing</li>
           <li>Backer newsletter &amp; updates</li>
           <li>Early access to ProofLens app</li>
           <li>Name in the genesis block</li>
@@ -150,8 +150,7 @@
         <ul class="tier-perks">
           <li>Everything in Signal</li>
           <li>100 HAXI governance tokens*</li>
-          <li>Exclusive Witness NFT (1 of 1,000)</li>
-          <li>Priority access to L1 hardware SDK</li>
+                    <li>Priority access to L1 hardware SDK</li>
           <li>Private backer Discord channel</li>
         </ul>
         <button class="tier-btn tier-btn--primary" data-amount="100">Back for $100</button>
@@ -278,8 +277,8 @@
       <div class="contribute-register">
         <h3>Register your backing</h3>
         <p class="register-desc">
-          Fill this out after sending to claim your backer NFT, HAXI allocation,
-          and hardware kit if applicable. Your wallet address auto-fills on connect.
+          Fill this out after sending so we can match your transaction to your tier,
+          HAXI allocation, and hardware kit if applicable. Your wallet address auto-fills on connect.
         </p>
 
         <form class="register-form" id="register-form" onsubmit="submitBacking(event)">
@@ -302,7 +301,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label>Wallet address (for NFT delivery)</label>
+            <label>Wallet address you sent from</label>
             <input type="text" id="backer-wallet" placeholder="0x… or ENS" class="input-field">
           </div>
           <div class="form-group">
@@ -319,7 +318,7 @@
         <div id="form-success" class="form-success">
           <div class="success-icon">✓</div>
           <h3>Backing registered.</h3>
-          <p>We'll reach out within 24 hours with your NFT and onboarding details.</p>
+          <p>We'll reach out within 24 hours with your onboarding details.</p>
         </div>
       </div>
 
@@ -367,7 +366,7 @@
       </details>
       <details class="faq-item">
         <summary>Can I contribute anonymously?</summary>
-        <p>Yes — send ETH or USDC directly to the treasury address. You'll receive an on-chain backer NFT automatically. You won't receive physical rewards (hardware) without a shipping address, but your on-chain contribution is permanent.</p>
+        <p>Yes — send ETH or USDC directly to the treasury address and skip the registration form. Your contribution is permanently recorded on-chain, but we can't deliver tier perks (HAXI allocation, hardware) without a way to reach you.</p>
       </details>
       <details class="faq-item">
         <summary>What's the difference between MetaMask and the Safe wallet?</summary>
@@ -407,11 +406,16 @@
   </div>
 </footer>
 
+<script src="js/fund-stats.js"></script>
 <script>
 // ── Constants
 const TREASURY   = '0x0A4cCA48093054108B9B5ba7D95BAdEc65329053';
 const USDC_BASE  = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 const BASE_CHAIN = '0x2105';
+const GOAL_USD   = 250000;
+const CAMPAIGN_END = null;                  // e.g. '2026-12-31' to show a countdown; null = rolling round
+const BACKING_ENDPOINT = '/api/backing';    // Cloudflare Pages Function (functions/api/backing.js)
+const FUND_EMAIL = 'fund@holyaxiom.io';
 
 // ── State
 let connectedAccount = null;
@@ -520,7 +524,11 @@ async function sendSelectedUSDC() {
 async function sendSelectedETH() {
   if (!connectedAccount) { await connectWallet(); return; }
   try {
-    const ethPrice = 3400;
+    const ethPrice = await currentEthPrice();
+    if (!ethPrice) {
+      alert('Could not load the current ETH price. Please send USDC, or send ETH manually to the treasury address below.');
+      return;
+    }
     const weiHex = '0x' + Math.floor((selectedAmount / ethPrice) * 1e18).toString(16);
     const txHash = await window.ethereum.request({
       method: 'eth_sendTransaction',
@@ -555,10 +563,34 @@ function copyAddress() {
 function showCardWaitlist() {
   document.getElementById('card-waitlist-form').style.display = 'block';
 }
-function joinWaitlist() {
-  const email = document.getElementById('card-email').value;
+async function joinWaitlist() {
+  const email = document.getElementById('card-email').value.trim();
   if (!email) return;
-  alert('Added to waitlist! We\'ll notify you at ' + email);
+  const saved = await saveSubmission({ type: 'card-waitlist', email });
+  if (saved) alert('Added to waitlist! We\'ll notify you at ' + email);
+  else mailtoFallback('Card waitlist', { email });
+}
+
+// ── Persist a submission; returns true only if the server stored it
+async function saveSubmission(data) {
+  try {
+    const res = await fetch(BACKING_ENDPOINT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return res.ok;
+  } catch (e) {
+    console.error('Saving submission failed:', e);
+    return false;
+  }
+}
+
+// ── If the server can't store it, hand it to the backer's email client instead
+function mailtoFallback(subject, fields) {
+  const body = Object.entries(fields).map(([k, v]) => `${k}: ${v || '-'}`).join('\n');
+  alert('We couldn\'t save this automatically. Your email app will open with the details — please hit send so we have your record.');
+  location.href = `mailto:${FUND_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // ── Form submit
@@ -570,22 +602,50 @@ async function submitBacking(e) {
     tier:   document.getElementById('backer-tier').value,
     wallet: document.getElementById('backer-wallet').value,
     tx:     document.getElementById('backer-tx').value,
-    ts:     Date.now(),
   };
-  console.log('Backing submitted:', data);
+  const btn = e.submitter || document.querySelector('#register-form button[type=submit]');
+  btn.disabled = true;
+  const saved = await saveSubmission({ type: 'backing', ...data });
+  btn.disabled = false;
+  if (!saved) { mailtoFallback('Backing registration — ' + data.tier, data); return; }
   document.getElementById('register-form').style.display = 'none';
   document.getElementById('form-success').style.display = 'flex';
 }
 
-// ── Animate raised amount
-function initStats() {
-  const launch = new Date('2024-06-01');
-  const end    = new Date(launch.getTime() + 60 * 24 * 60 * 60 * 1000);
-  const days   = Math.max(0, Math.ceil((end - Date.now()) / 86400000));
-  document.getElementById('days-left').textContent = days;
-  document.getElementById('raised-amount').textContent = '$0';
-  document.getElementById('backer-count').textContent = '0';
-  document.getElementById('progress-bar').style.width = '0%';
+// ── ETH price: from the treasury stats load if we have it, else CoinGecko
+let ethPriceUsd = null;
+async function currentEthPrice() {
+  if (ethPriceUsd) return ethPriceUsd;
+  try { ethPriceUsd = await FundStats.getEthPrice(); } catch (e) { console.error(e); }
+  return ethPriceUsd;
+}
+
+// ── Live stats from the treasury on Base
+function initCountdown() {
+  if (!CAMPAIGN_END) return;   // rolling round: keep "Open"
+  const days = Math.max(0, Math.ceil((new Date(CAMPAIGN_END) - Date.now()) / 86400000));
+  document.getElementById('days-left').textContent = days > 0 ? days : 'Closed';
+  document.getElementById('days-left-label').textContent = days > 0 ? 'days left' : 'round ended';
+}
+
+async function initStats() {
+  initCountdown();
+  const raisedEl  = document.getElementById('raised-amount');
+  const backersEl = document.getElementById('backer-count');
+  try {
+    const s = await FundStats.loadTreasuryStats(TREASURY);
+    if (s.ethPrice) ethPriceUsd = s.ethPrice;
+    raisedEl.textContent  = '$' + Math.round(s.raisedUsd).toLocaleString('en-US');
+    raisedEl.title = `${s.usdcIn.toLocaleString('en-US')} USDC + ${s.ethIn.toFixed(4)} ETH`
+      + (s.source === 'rpc' ? ' (current treasury balance)' : ' received');
+    backersEl.textContent = s.backers == null ? '—' : s.backers.toLocaleString('en-US');
+    const pct = Math.min(100, (s.raisedUsd / GOAL_USD) * 100);
+    document.getElementById('progress-bar').style.width = pct.toFixed(1) + '%';
+  } catch (e) {
+    console.error('Treasury stats unavailable:', e);
+    raisedEl.textContent  = '—';
+    backersEl.textContent = '—';
+  }
 }
 initStats();
 </script>
